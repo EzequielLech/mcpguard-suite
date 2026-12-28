@@ -178,7 +178,7 @@ mcpguard doctor                               # 4/4 ok (en un proyecto con AGENT
 - Deploy Vercel Free (proyecto nuevo): **https://web-seven-kappa-68.vercel.app**
   (200 en /, /index.html, /styles.css, /app.js, /analyzer.js, /config.js y los 3 fixtures).
 - Verificación en navegador real: click en `loop_infinite.json` → exposure $10.40, risk high, 1 loop.
-- Commit/push: `<hash>`. Árbol limpio; `billing/keys/` intacto.
+- Commit/push: `86a5a73` (STATUS update follow-up). Árbol limpio; `billing/keys/` intacto.
 
 ## Siguiente paso manual prioritario
 1. Crear checkout en Polar.sh (tarjeta) y/o una factura PayGate USDT; pegar la URL en
