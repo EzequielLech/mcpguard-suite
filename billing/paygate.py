@@ -95,16 +95,23 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_create = sub.add_parser("create", help="create a hosted checkout invoice")
+    # Defaults mirror spendguard/web/config.js (window.SPENDGUARD_PAYMENT).
+    # Keep both in sync; no private keys or seeds belong in this file.
+    default_network = os.environ.get("SPENDGUARD_NETWORK", "").strip()
+    default_wallet = os.environ.get("SPENDGUARD_WALLET", "").strip()
     p_create.add_argument("--title", required=True)
     p_create.add_argument("--amount-usd", type=float, required=True)
-    p_create.add_argument("--network", required=True, help="e.g. tron(trc20), eth, base, solana")
-    p_create.add_argument("--wallet", required=True, help="merchant wallet that receives funds")
+    p_create.add_argument("--network", default=default_network, help="e.g. tron(trc20), eth, base, solana (or set SPENDGUARD_NETWORK)")
+    p_create.add_argument("--wallet", default=default_wallet, help="merchant wallet that receives funds (or set SPENDGUARD_WALLET)")
     p_create.add_argument("--webhook-url", default=None)
 
     p_verify = sub.add_parser("verify", help="check whether an invoice is paid/verified")
     p_verify.add_argument("invoice_id")
 
     args = parser.parse_args(argv)
+    if args.cmd == "create" and (not args.network or not args.wallet):
+        print("paygate: missing network/wallet. Set SPENDGUARD_NETWORK/SPENDGUARD_WALLET or pass --network/--wallet.", file=sys.stderr)
+        return 2
     try:
         client = _client()
         if args.cmd == "create":

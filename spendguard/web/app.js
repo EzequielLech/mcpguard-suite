@@ -203,37 +203,130 @@
       });
   }
 
+  function paymentConfig() {
+    var p = window.SPENDGUARD_PAYMENT || {};
+    return {
+      network: p.network || "",
+      wallet: p.wallet || "",
+      issueUrl: p.issueUrl || "https://github.com/EzequielLech/mcpguard-suite/issues/new",
+      pro: p.pro || { usd: 49, label: "SpendGuard Pro Self-Host" },
+      audit: p.audit || { usd: 150, label: "MCP Audit & Fix 48h" }
+    };
+  }
+
+  function detailRow(label, value) {
+    var row = document.createElement("div");
+    row.className = "pay-row";
+    var labelEl = document.createElement("span");
+    labelEl.className = "pay-label";
+    labelEl.textContent = label;
+    var valueEl = document.createElement("span");
+    valueEl.className = "pay-value";
+    valueEl.textContent = value;
+    row.appendChild(labelEl);
+    row.appendChild(valueEl);
+    return row;
+  }
+
   function openCheckout(which) {
+    var cfg = paymentConfig();
+    var item = which === "pro" ? cfg.pro : cfg.audit;
+    var amount = Number((item && item.usd) || (which === "pro" ? 49 : 150));
+    var name = (item && item.label) || (which === "pro" ? "SpendGuard Pro Self-Host" : "MCP Audit & Fix 48h");
     var links = window.SPENDGUARD_LINKS || {};
-    var url = which === "pro" ? links.pro : links.audit;
+    var hosted = which === "pro" ? links.pro : links.audit;
     var panel = document.getElementById("checkout");
     var body = document.getElementById("checkout-body");
-    if (url) {
-      window.open(url, "_blank", "noopener");
+    if (hosted) {
+      window.open(hosted, "_blank", "noopener");
       return;
     }
-    var amount = which === "pro" ? 49 : 150;
-    var name = which === "pro" ? "SpendGuard Pro Self-Host" : "MCP Audit & Fix 48h";
-    var wallet = window.SPENDGUARD_WALLET || "";
-    body.innerHTML = "";
-    var p = document.createElement("p");
-    p.textContent = "No checkout URL is configured yet, so no payment is taken here. " + name + " is $" + amount + " USDT/USD. ";
-    if (wallet) p.textContent += "Send USDT to " + wallet + " (" + (window.SPENDGUARD_NETWORK_HINT || "") + "). ";
-    else p.textContent += "Configure window.SPENDGUARD_WALLET in config.js for a live address, or request an invoice below.";
-    body.appendChild(p);
 
-    var note = document.createElement("p");
-    note.textContent = "Invoice request: state the product, amount, network, holder label and that you accept the 48h scope for the audit. You will receive the invoice (or a hosted checkout link) and, after payment verification, an Ed25519 license or the audit slot.";
-    body.appendChild(note);
+    panel.hidden = false;
+    body.textContent = "";
 
-    var copy = document.getElementById("copy-invoice");
-    copy.onclick = function () {
-      var text = "Product: " + name + " ($" + amount + ")\nNetwork: \nHolder label: \nNotes: \n\nI accept the 48h scope (audit) or the one-time Pro license (self-host). Please send the invoice/checkout link.";
+    var intro = document.createElement("p");
+    intro.textContent = name + " — $" + amount + " USDT. Complete the payment, then open the confirmation issue with your tx hash.";
+    body.appendChild(intro);
+
+    var details = document.getElementById("payment-details");
+    details.textContent = "";
+    details.appendChild(detailRow("Amount", "$" + amount + " USDT"));
+    details.appendChild(detailRow("Product", name));
+
+    if (cfg.wallet) {
+      details.appendChild(detailRow("Network", cfg.network || "not configured"));
+      var addrRow = document.createElement("div");
+      addrRow.className = "pay-row";
+      var labelEl = document.createElement("span");
+      labelEl.className = "pay-label";
+      labelEl.textContent = "USDT address";
+      var valueWrap = document.createElement("span");
+      var valueEl = document.createElement("span");
+      valueEl.className = "pay-value";
+      valueEl.textContent = cfg.wallet;
+      var copySmall = document.createElement("button");
+      copySmall.className = "secondary copy-small";
+      copySmall.textContent = "Copy";
+      copySmall.addEventListener("click", function () {
+        copyText(cfg.wallet).then(function (ok) {
+          document.getElementById("checkout-status").textContent = ok ? "Address copied." : "Copy failed.";
+        });
+      });
+      valueWrap.appendChild(valueEl);
+      valueWrap.appendChild(copySmall);
+      addrRow.appendChild(labelEl);
+      addrRow.appendChild(valueWrap);
+      details.appendChild(addrRow);
+
+      var warn = document.createElement("p");
+      warn.className = "warn";
+      warn.textContent = "Verify the network and the full address before sending. Sending on the wrong network may lose funds.";
+      details.appendChild(warn);
+    } else {
+      details.appendChild(detailRow("Network", "not configured"));
+      var note = document.createElement("p");
+      note.className = "warn";
+      note.textContent = "No wallet is configured yet in config.js. Use the invoice request: we will send the exact address and network. Nothing is paid until you receive it.";
+      details.appendChild(note);
+    }
+
+    var after = document.createElement("p");
+    after.textContent = "After sending: open the confirmation issue, include your tx hash and sender wallet, and we will verify it before issuing the Ed25519 license (Pro) or confirming the 48h audit slot.";
+    body.appendChild(after);
+
+    document.getElementById("copy-address").hidden = !cfg.wallet;
+    document.getElementById("copy-address").addEventListener("click", function () {
+      if (!cfg.wallet) return;
+      copyText(cfg.wallet).then(function (ok) {
+        document.getElementById("checkout-status").textContent = ok ? "Address copied." : "Copy failed.";
+      });
+    });
+
+    document.getElementById("open-issue").addEventListener("click", function () {
+      var title = "[Payment] " + name + " ($" + amount + " USDT)";
+      var bodyText = [
+        "Product: " + name,
+        "Amount: $" + amount + " USDT",
+        "Network: " + (cfg.network || "not configured"),
+        "Wallet: " + (cfg.wallet || "to be provided in the invoice"),
+        "Tx hash:",
+        "Sender wallet:",
+        "Notes:",
+        "",
+        "I have sent or am about to send the payment. Please verify the transaction and issue the Ed25519 license (Pro) or confirm the 48h audit slot."
+      ].join("\n");
+      window.open(cfg.issueUrl + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(bodyText), "_blank", "noopener");
+    });
+
+    document.getElementById("copy-invoice").onclick = function () {
+      var text = "Product: " + name + " ($" + amount + " USDT)\nNetwork: " + (cfg.network || "") + "\nHolder label: \nNotes: \n\nPlease send the invoice/checkout link with the exact address and network.";
       copyText(text).then(function (ok) {
-        setCopyStatus(ok ? "Invoice request copied." : "Copy failed; select the text manually.");
+        document.getElementById("checkout-status").textContent = ok ? "Invoice request copied." : "Copy failed; select the text manually.";
       });
     };
-    panel.hidden = false;
+
+    document.getElementById("checkout-status").textContent = "";
   }
 
   document.addEventListener("DOMContentLoaded", function () {

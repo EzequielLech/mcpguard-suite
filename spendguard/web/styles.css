@@ -109,3 +109,10 @@ pre { margin: 0; background: var(--surface-2); border: 1px solid var(--border); 
 .buy p { color: var(--muted); font-size: 13.5px; }
 
 footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; padding: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; max-width: 1080px; margin: 0 auto; }
+
+.pay { display: grid; gap: 10px; margin: 14px 0 4px; }
+.pay-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--surface-2); }
+.pay-label { color: var(--muted); font-size: 12.5px; }
+.pay-value { font-family: var(--mono); font-size: 12.5px; word-break: break-all; text-align: right; }
+.copy-small { padding: 4px 10px; font-size: 12px; }
+.warn { color: var(--warn); font-size: 12.5px; margin: 4px 0 0; }

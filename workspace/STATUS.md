@@ -180,6 +180,23 @@ mcpguard doctor                               # 4/4 ok (en un proyecto con AGENT
 - Verificación en navegador real: click en `loop_infinite.json` → exposure $10.40, risk high, 1 loop.
 - Commit/push: `86a5a73` (STATUS update follow-up). Árbol limpio; `billing/keys/` intacto.
 
+## Cobro USDT (flujo) — 2026-12-28 (parte 6)
+
+- `spendguard/web/config.js`: `window.SPENDGUARD_PAYMENT` con `network`, `wallet`,
+  `pro.usd=49`, `audit.usd=150` y `issueUrl`. Red/wallet vacías a propósito: los
+  valores llegaron como placeholders (`<TU_RED...>`, `<TU_WALLET...>`), no se inventó
+  dirección. Pantalla 3 ahora muestra monto exacto, producto, red, dirección con
+  botón Copy, aviso de verificar red/dirección, y "Open confirmation issue" con
+  título/cuerpo prefillado (incluye `Tx hash:` y sender wallet) + copy invoice.
+- `billing/paygate.py`: defaults por env `SPENDGUARD_NETWORK`/`SPENDGUARD_WALLET`
+  (mismos valores que config.js), error claro si faltan; sin claves privadas.
+- Deploy Vercel (misma URL): 200 en /, /config.js, /app.js. Navegador: estado vacío
+  ("No wallet is configured yet", Copy address oculto) y con dirección de test
+  (red Base + dirección ficticia) muestra monto/red/dirección/Copy y aviso.
+- Pendiente para cobro real: red exacta + dirección pública USDT. Entonces se
+  completa config.js y se hace deploy; para facturas con `paygate.py`, exportar
+  las mismas vars `SPENDGUARD_NETWORK`/`SPENDGUARD_WALLET`.
+
 ## Siguiente paso manual prioritario
 1. Crear checkout en Polar.sh (tarjeta) y/o una factura PayGate USDT; pegar la URL en
    `landing/app.js` → `MCPGUARD_LINKS.pro`.
