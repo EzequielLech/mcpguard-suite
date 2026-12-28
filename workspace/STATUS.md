@@ -60,6 +60,42 @@ python scripts/stdlib_guard.py                 # core stdlib-only
 mcpguard doctor                               # 4/4 ok (en un proyecto con AGENTS.md)
 ```
 
+## Tráfico orgánico / SEO / PyPI — 2026-12-28 (parte 2)
+
+- **Perfil GitHub** (`EzequielLech/EzequielLech`): README actualizado y pusheado
+  (commit `3eacf57`). Incluye enlaces a la suite y a la landing, 206/206 tests,
+  oferta de Audit & Fix 48h, y **se eliminaron las menciones a PR #3332/#3345**
+  (404, no verificables). También se quitó el % de compresión no verificado en
+  esta sesión (queda como demo documentada en el README de quotaguard).
+- **Guías SEO** (inglés, `suite/docs/`): 3 guías de intención de búsqueda con
+  comandos verificados:
+  - `fix-mcp-oauth-errors.md` (`mcpguard oauth scan/fix/doctor`, redaction, .bak)
+  - `sync-mcp-config-cursor-claude-code.md` (`sync init/--dry-run/--check/doctor`)
+  - `prevent-mcp-context-quota-overflow.md` (`quota init/hook/report/clean`, fail-open, --strict exit 2)
+  Enlazadas desde `suite/README.md`.
+- **PyPI (build local, sin subir):**
+  - `pyproject.toml`: keywords reales, classifiers (3.10–3.13, Windows/Linux, terminals/security),
+    licencia PEP 639 (`license = "MIT"` + `license-files`), `setuptools>=77`.
+  - `MANIFEST.in`: incluye `docs/` y `directory/` en el sdist.
+  - `python -m build` → sdist + wheel OK; `twine check` → **PASSED** ambos.
+  - Wheel verificado: 40 archivos, incluye `vendor/pure25519` y `packages/*`;
+    instalado en un target y `mcpguard --version` / `doctor` funcionan.
+  - **No se subió a PyPI** (sin token). Comando exacto manual:
+    ```bash
+    cd "/d/agent web3/suite"
+    python3 -m pip install --upgrade twine
+    python3 -m twine upload dist/*            # username: __token__, password: <tu token PyPI>
+    # opcional primero: --repository testpypi
+    ```
+    Nota: PyPI no permite re-subir la misma versión; si 0.1.0 ya existe, sube
+    el número de versión. Nunca commitees el token.
+- **Directorios MCP**: verificado `punkpeye/awesome-mcp-sensors` — su
+  CONTRIBUTING exige *backlink obligatorio a un listing de Glama* y su alcance es
+  **servidores MCP** (no CLIs). Por eso **no se abrió PR**: no hay listing Glama
+  y el producto es una CLI, no un servidor. Bloques exactos y reglas por lista en
+  `workspace/DIRECTORY_SUBMISSIONS.md` (incluye campos para Glama/Smithery/mcp.so
+  y la advertencia de que esos directorios son de servidores).
+
 ## Siguiente paso manual prioritario
 1. Crear checkout en Polar.sh (tarjeta) y/o una factura PayGate USDT; pegar la URL en
    `landing/app.js` → `MCPGUARD_LINKS.pro`.
