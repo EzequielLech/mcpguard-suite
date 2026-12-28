@@ -1,0 +1,6 @@
+include README.md
+include LICENSE
+include UPSTREAM.md
+recursive-include docs *.md
+recursive-include directory *.json *.yaml *.yml *.txt
+recursive-include tests *.py

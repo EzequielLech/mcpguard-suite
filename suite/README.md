@@ -49,6 +49,18 @@ billing/                PayGate client, license issuance, keys (private gitignor
 workspace/              audits, status, growth checklist (not part of the package)
 ```
 
+## Guides (search-intent, English)
+
+Short, practical fix-guides linked from the CLI docs:
+
+- [Fix MCP OAuth errors without leaking secrets](suite/docs/fix-mcp-oauth-errors.md) — diagnose/token repair with redacted output.
+- [Keep one MCP config in sync across Cursor, Claude Code, Codex and OpenCode](suite/docs/sync-mcp-config-cursor-claude-code.md) — single-source compile + CI drift gate.
+- [Prevent MCP context/quota overflow in agent sessions](suite/docs/prevent-mcp-context-quota-overflow.md) — compression, ledger and budgets.
+
+Search intents these target: `mcp config sync`, `claude code cursor codex mcp`,
+`mcp oauth token error`, `mcp oauth diagnostics`, `ai agent context quota guard`,
+`model context protocol cli`.
+
 ## Tests
 
 ```bash
