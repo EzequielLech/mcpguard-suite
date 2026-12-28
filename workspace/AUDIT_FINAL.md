@@ -66,9 +66,21 @@ Limitaciones conocidas (declaradas, no ocultas):
 - [x] Landing EN/ES + demo de terminal real + pricing
 - [x] Cliente PayGate + generador/validador de licencias
 - [x] CI Ubuntu+Windows, py3.10/3.12
+- [x] Repo publicado: `https://github.com/EzequielLech/mcpguard-suite` (PUBLIC, branch `main`),
+      sin la clave privada en el remoto (`git ls-tree` → 0 coincidencias).
 - [ ] Publish a PyPI (requiere token API — manual)
 - [ ] Activar enlaces de checkout en `landing/config.js` (manual)
 - [ ] Configurar `PAYGATE_BASE_URL`/wallet y webhook (manual)
+
+## 4b. Despliegue de la landing en Vercel (1 minuto)
+
+1. https://vercel.com/new → importar `EzequielLech/mcpguard-suite`.
+2. **Root Directory**: `landing` (Edit → set).
+3. Framework: **Other**; Build Command: vacío; Output Directory: `.` (ya lo fija
+   `landing/vercel.json`).
+4. Deploy. Resultado: sitio estático EN/ES con toggle de idioma y demo real.
+
+Alternativa CLI: `npx vercel --prod` desde la carpeta `landing`.
 
 ## 5. Lo que NO se hizo (y por qué)
 
