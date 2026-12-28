@@ -182,6 +182,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_doc = sub.add_parser("doctor", help="run every tool's doctor and summarize")
     p_doc.add_argument("--license-file", default=None)
 
+    p_serve = sub.add_parser(
+        "serve",
+        help="run the MCP server (JSON-RPC 2.0 over stdio); same as `mcpguard-mcp`",
+    )
+
     p_rep = sub.add_parser("report", help="aggregated JSON/Markdown report (Pro)")
     p_rep.add_argument("--format", choices=["md", "json"], default="md")
     p_rep.add_argument("--out", help="write to file instead of stdout")
@@ -207,6 +212,10 @@ def main(argv: list[str] | None = None) -> int:
         return int(exc.code or 0)
     reset_cache()
     try:
+        if args.tool == "serve":
+            from .mcp_server import serve_forever
+
+            return serve_forever()
         if args.tool == "doctor":
             return _cmd_doctor(args)
         if args.tool == "report":

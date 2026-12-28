@@ -61,6 +61,35 @@ Search intents these target: `mcp config sync`, `claude code cursor codex mcp`,
 `mcp oauth token error`, `mcp oauth diagnostics`, `ai agent context quota guard`,
 `model context protocol cli`.
 
+## MCP server (stdio, JSON-RPC 2.0, stdlib-only)
+
+The suite is also a real MCP server: `mcpguard serve` (or the
+`mcpguard-mcp` console script). It speaks JSON-RPC 2.0 over stdio
+(protocol 2024-11-05), keeps stdout pure JSON (logs go to stderr), and exposes
+five tools built on the same code as the CLI:
+
+| Tool | Returns |
+| --- | --- |
+| `mcpguard_doctor` | Full aggregate diagnostic as structured JSON |
+| `oauth_scan` | OAuth/token findings, secrets redacted |
+| `sync_check` | Drift detection across Cursor/Claude Code/Codex/OpenCode |
+| `quota_report` | Ledger aggregation: tokens, savings, daily status |
+| `pro_status` | Offline Ed25519 license state + purchase/docs URLs |
+
+Client config (Claude Code / Cursor / MCP clients):
+
+```json
+{
+  "mcpServers": {
+    "mcpguard": { "command": "mcpguard-mcp", "args": [] }
+  }
+}
+```
+
+Useful methods: `initialize`, `tools/list`, `tools/call`, `ping`. Unknown tool
+or method → `-32602`/`-32601`; malformed JSON → `-32700`. Protocol tests live
+in `tests/test_mcp_server.py` (real stdio subprocess, 11 tests).
+
 ## Tests
 
 ```bash

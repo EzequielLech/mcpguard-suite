@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mcpguard-suite"
 version = "0.1.0"
-description = "One CLI for MCP config sync, OAuth/token hygiene, quota guards and agent profiles across Claude Code, Cursor, Codex and OpenCode."
+description = "One CLI plus a stdlib-only MCP server for MCP config sync, OAuth/token hygiene, quota guards and agent profiles across Claude Code, Cursor, Codex and OpenCode."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -16,6 +16,7 @@ keywords = [
     "mcp oauth token error", "mcp oauth diagnostics", "ai agent context quota guard",
     "model context protocol cli", "claude-code", "cursor", "codex", "opencode",
     "oauth", "developer-tools", "cli", "python", "stdlib", "security", "llm-agents",
+    "mcp-server", "mcp-server-tools", "json-rpc", "stdio",
 ]
 dependencies = []
 
@@ -39,6 +40,7 @@ test = ["pytest>=7"]
 
 [project.scripts]
 mcpguard = "mcpguard.cli:main"
+mcpguard-mcp = "mcpguard.mcp_server:main"
 
 [tool.setuptools]
 packages = [

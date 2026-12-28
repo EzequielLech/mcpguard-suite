@@ -1,29 +1,29 @@
 # Directory submissions — exact blocks + eligibility (no spam)
 
-Status: **prepared, nothing submitted.** Every block below is copy-paste ready.
+Status: **prepared, nothing submitted.** Every block is copy-paste ready.
 Rules: one submission at a time, respect each repo's guidelines, no issues in
 other repos to promote, no cold email, no social posts.
 
 ---
 
-## A. What we actually have (eligibility check)
+## A. What we have now (eligibility check)
 
 | Asset | Type | Fits "MCP server" lists? |
 | --- | --- | --- |
-| `mcpguard-suite` CLI (`mcpguard`) | stdlib CLI / tooling (stdio commands) | **Not an MCP server** — most server lists exclude it |
-| `harnesssync`, `mcp-oauth-doctor`, `quotaguard`, `agentprofiles` | CLIs | Same |
-| Glama / Smithery / mcp.so listings | MCP server directories | Need a **server** entry (tools exposed over MCP), not a CLI |
+| `mcpguard serve` / `mcpguard-mcp` | **Real MCP server** (JSON-RPC 2.0 over stdio, protocol 2024-11-05) with 5 tools | **Yes** — this is the listing entry point |
+| `mcpguard` CLI | stdlib CLI (sync/oauth/quota/profiles) | Yes for CLI/tooling lists; also the install path |
+| Glama / Smithery / mcp.so listings | MCP server directories | Now applicable: server + stdio + PyPI package |
+| awesome-mcp-sensors | List of MCP servers (repo + install) | Applicable, **but requires a Glama backlink** |
 
-This matters: submitting a CLI as if it were an MCP server gets rejected or
-misleads users. The correct play is (a) directories that accept developer
-tools/CLIs, or (b) build a small MCP server wrapper around the suite before
-listing on server directories.
+Transport/command for every directory: `mcpguard-mcp` (console script) or
+`python -m mcpguard.mcp_server`; package `mcpguard-suite` (PyPI); transport
+`stdio`; license MIT; Python 3.10+.
 
 ---
 
-## B. `punkpeye/awesome-mcp-servers` — read the rules first
+## B. `punkpeye/awesome-mcp-servers` — rules (verbatim key points)
 
-From its `CONTRIBUTING.md` (verbatim key points):
+From its `CONTRIBUTING.md`:
 
 - Scope: "This list is for servers with a public GitHub repository — something
   you install and run yourself. If your server is remote-only ... it belongs in
@@ -32,89 +32,86 @@ From its `CONTRIBUTING.md` (verbatim key points):
   https://glama.ai/mcp/servers MCP server listing. It can be a backlink from
   your website or badge included in the README.md. ... Backlinks are checked
   before merging the PR."
-- Format: one server per line, name linked to repo, brief description, correct
+- Format: one line per server, name linked to repo, short description, correct
   category, alphabetical order.
 
-**Verdict: do not open a PR today.** Two blockers: (1) it is a list of MCP
-servers and we ship a CLI, not a server; (2) it requires a Glama listing
-backlink, which does not exist yet. Opening it now would be a rule violation
-or a near-certain close.
+**Verdict: in scope now (it is a real MCP server), but still do not open the PR
+until the Glama listing exists** — the backlink is mandatory and checked.
 
-### If/when both conditions are true (create a Glama listing + expose an MCP server entry)
-
-Use this exact shape (single bullet, alphabetical placement, one PR):
+Draft (single bullet, alphabetical placement, one PR):
 
 ```
-- [mcpguard-suite](https://github.com/EzequielLech/mcpguard-suite) — One CLI for MCP config sync, OAuth/token hygiene, quota guards and agent profiles across Claude Code, Cursor, Codex and OpenCode. Stdlib-only, offline Ed25519 licenses.
+- [mcpguard-suite](https://github.com/EzequielLech/mcpguard-suite) — Stdlib-only MCP server (JSON-RPC 2.0 over stdio) exposing doctor, OAuth scan, sync drift check, quota report and license status tools across Claude Code, Cursor, Codex and OpenCode.
 ```
 
 PR title:
 ```
-Add mcpguard-suite: unified MCP sync/OAuth/quota/profiles CLI
+Add mcpguard-suite: stdlib-only MCP server for MCP sync/OAuth/quota/profiles
 ```
 
-PR body (fill the Glama URL before submitting — it is mandatory):
+PR body:
 ```
 Adds one entry to the list.
 
 - Repo: https://github.com/EzequielLech/mcpguard-suite
 - Glama listing (required backlink): https://glama.ai/mcp/servers/<OWNER>/<REPO>
-- Install: pip install mcpguard-suite && mcpguard doctor
-- Tests: 206 passing (24 suite + 182 upstream); CI on Ubuntu + Windows
+- Start command: mcpguard-mcp (installed by: pip install mcpguard-suite)
+- Tools: mcpguard_doctor, oauth_scan, sync_check, quota_report, pro_status
+- Tests: 35 passing (11 real stdio JSON-RPC protocol tests + 24 suite tests)
 - License: MIT
 
-Note: this is a developer CLI/tooling surface, not a hosted server. If this
-list is servers-only, please close or redirect me to the right list.
+Note: this server is stdlib-only and runs locally over stdio; no hosted
+endpoint. If this list expects remote servers, please close or redirect me.
 ```
 
-Do **not** open this in every awesome list, and do not open it before the Glama
+Do **not** open it in every awesome list, and do not open it before the Glama
 listing exists.
 
 ### How to check another `awesome-mcp-*` list in 30 seconds
 
 ```bash
-# read its contributing guide + look for the category you'd fit
 curl -sL https://raw.githubusercontent.com/<OWNER>/<REPO>/main/CONTRIBUTING.md | head -60
 curl -sL https://raw.githubusercontent.com/<OWNER>/<REPO>/main/README.md | grep -n -iE "cli|tool|server" | head -20
 ```
 
-If the list is "servers" and has no tools/CLIs category, skip it. One submission
-at a time; if rejected, fix the stated reason and re-submit once.
+If the list is servers-only and has no tools/CLIs category, skip it. One
+submission at a time; if rejected, fix the stated reason and re-submit once.
 
 ---
 
 ## C. Web registries — exact fields to paste
 
-> These are MCP **server** directories. Use them only if you expose the suite as
-> an MCP server (or list a specific server tool). Otherwise use them as the
-> "tooling" listing only if the directory explicitly accepts CLIs.
-
 ### Glama
 
 - **Title:** mcpguard-suite
-- **Short description:** One CLI for MCP config sync, OAuth/token hygiene, quota guards and agent profiles across Claude Code, Cursor, Codex and OpenCode.
-- **Tags:** mcp, developer-tools, cli, python, security, mcp-config, oauth
-- **URL / repository:** https://github.com/EzequielLech/mcpguard-suite
-- **Install command:** `pip install mcpguard-suite` then `mcpguard doctor`
-- **Health check:** `mcpguard doctor` (exit 0 = all four tools healthy)
-- **Maintainers:** EzequielLech
-- **Notes for the form:** stdlib-only, Python 3.10+, no runtime deps; license MIT.
+- **Description:** Stdlib-only MCP server (JSON-RPC 2.0 over stdio) with 5 tools: doctor, OAuth scan (redacted), sync drift check, quota report, Pro/license status. Config sync for Cursor, Claude Code, Codex and OpenCode.
+- **Tags:** mcp, mcp-server, python, developer-tools, security, oauth, mcp-config
+- **Repository:** https://github.com/EzequielLech/mcpguard-suite
+- **Start command:** `mcpguard-mcp`
+- **Install command:** `pip install mcpguard-suite`
+- **Transport:** stdio
+- **Health check:** send `initialize`, then `tools/list` (expect 5 tools)
+- **Maintainer:** EzequielLech
+- **Notes:** no dependencies, no telemetry, no network; license MIT. License for Pro features is offline Ed25519.
 
 ### Smithery
 
 - **Name:** mcpguard-suite
-- **Description:** One CLI: MCP sync, OAuth/token hygiene, quota guards, agent profiles.
-- **Tags:** mcp, developer-tools, cli, security
+- **Description:** Stdlib-only MCP server: MCP sync, OAuth scan, sync drift check, quota report, license status.
+- **Tags:** mcp, mcp-server, python, developer-tools, security
 - **Repository:** https://github.com/EzequielLech/mcpguard-suite
-- **Start command (if exposed as a server):** `python -m mcpguard doctor` (stdio)
-- **Config schema:** none required for the CLI doctor
+- **Start command:** `mcpguard-mcp`
+- **Package:** `mcpguard-suite` (PyPI)
+- **Transport:** stdio
+- **Config schema:** none required (reads local configs; no credentials needed)
 - **Install:** `pip install mcpguard-suite`
 
 ### mcp.so / similar directories
 
-- **Title:** mcpguard-suite — one CLI for MCP sync, OAuth hygiene, quota guards and profiles
-- **Description:** `mcpguard` unifies four stdlib-only Python tools for Claude Code, Cursor, Codex and OpenCode: compile MCP/instruction configs to every editor (sync), scan and safely fix OAuth/token config with redacted output (oauth), compress and ledger tool output against context budgets (quota), and manage agent profiles (profiles). `mcpguard doctor` aggregates health; Pro adds multi-env sync, team CI policies, encrypted profiles and JSON/Markdown reports, unlocked offline with an Ed25519 license.
-- **Install:** `pip install mcpguard-suite` / `mcpguard doctor`
+- **Title:** mcpguard-suite — stdlib-only MCP server for MCP sync, OAuth, quota and profiles
+- **Description:** `mcpguard-mcp` exposes five tools over JSON-RPC 2.0/stdio: `mcpguard_doctor` (aggregate diagnostic), `oauth_scan` (redacted OAuth/token findings), `sync_check` (drift across Cursor/Claude Code/Codex/OpenCode), `quota_report` (ledger/context budget), `pro_status` (offline Ed25519 license state + purchase URL). Built on the same code as the `mcpguard` CLI; zero dependencies.
+- **Start command:** `mcpguard-mcp`
+- **Install:** `pip install mcpguard-suite`
 - **Repository:** https://github.com/EzequielLech/mcpguard-suite
 - **Live docs/landing:** https://landing-three-coral-17.vercel.app
 - **License:** MIT
@@ -123,10 +120,9 @@ at a time; if rejected, fix the stated reason and re-submit once.
 
 ## D. 5-minute completion checklist
 
-- [ ] Decide: CLI-only listing (tooling lists) vs. build an MCP server wrapper (server lists). Do not misrepresent one as the other.
-- [ ] If using server lists: create the Glama listing, copy the URL into the PR body (required).
-- [ ] Submit **one** item, wait for the review/feedback, then repeat.
-- [ ] Keep the exact bullet format (one line, link to repo, concise description).
+- [ ] Create the Glama listing and copy its URL (required for the awesome PR).
+- [ ] Submit **one** item, wait for feedback, then repeat.
+- [ ] Keep the exact bullet format (one line, repo link, concise description).
 - [ ] Update `workspace/STATUS.md` with the submission URL and outcome.
 - [ ] Never: promotional issues in other repos, cold email, social posts, mass PRs.
 
@@ -134,8 +130,7 @@ at a time; if rejected, fix the stated reason and re-submit once.
 
 ## E. What I did not do
 
-- No PR opened in `punkpeye/awesome-mcp-servers` (scope + mandatory Glama
-  backlink not met).
+- No PR opened in `punkpeye/awesome-mcp-servers` (Glama backlink not yet available).
 - No account/login work on Glama, Smithery or mcp.so (requires your browser/account;
   fields are ready above).
 - No claims about listings, stars, or traffic that were not verified.

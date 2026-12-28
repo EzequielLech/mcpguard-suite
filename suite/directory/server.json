@@ -1,6 +1,6 @@
 {
   "name": "EzequielLech/mcpguard-suite",
-  "description": "One CLI for MCP config sync, OAuth/token hygiene, quota guards and agent profiles across Claude Code, Cursor, Codex and OpenCode.",
+  "description": "One CLI plus a stdlib-only MCP server (5 tools) for MCP config sync, OAuth/token hygiene, quota guards and agent profiles across Claude Code, Cursor, Codex and OpenCode.",
   "version": "0.1.0",
   "packages": [
     {
@@ -8,11 +8,23 @@
       "identifier": "mcpguard-suite",
       "version": "0.1.0",
       "runtimeHint": "python",
-      "transport": { "type": "stdio" }
+      "transport": {
+        "type": "stdio"
+      }
     }
   ],
   "repository": "https://github.com/EzequielLech/mcpguard-suite",
   "license": "MIT",
-  "keywords": ["mcp", "model-context-protocol", "claude-code", "cursor", "codex", "opencode", "oauth", "developer-tools"],
-  "homePage": "https://example.vercel.app"
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "mcp config sync",
+    "claude code cursor codex mcp",
+    "oauth",
+    "quota",
+    "developer-tools",
+    "python"
+  ],
+  "homePage": "https://landing-three-coral-17.vercel.app"
 }

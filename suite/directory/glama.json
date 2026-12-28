@@ -1,5 +1,7 @@
 {
-  "maintainers": ["EzequielLech"],
+  "maintainers": [
+    "EzequielLech"
+  ],
   "repository": "https://github.com/EzequielLech/mcpguard-suite",
-  "description": "One CLI for MCP config sync, OAuth/token hygiene, quota guards and agent profiles."
+  "description": "mcpguard-suite: stdlib-only MCP server (JSON-RPC 2.0 over stdio) exposing doctor, oauth scan, sync check, quota report and Pro status tools. MIT."
 }
