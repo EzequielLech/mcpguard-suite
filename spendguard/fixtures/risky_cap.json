@@ -1,0 +1,61 @@
+{
+  "schema": "spendguard.input/1",
+  "config": {
+    "daily_cap_usd": 1000,
+    "per_call_cap_usd": 500,
+    "allowed_destinations": [],
+    "allowed_chains": [
+      "ethereum"
+    ]
+  },
+  "events": [
+    {
+      "ts": "2026-12-28T11:00:00Z",
+      "tool": "api_call",
+      "chain": "ethereum",
+      "amount_usd": 180,
+      "model": "gpt-4.1",
+      "args_hash": "0xrisk01"
+    },
+    {
+      "ts": "2026-12-28T11:01:00Z",
+      "tool": "api_call",
+      "chain": "ethereum",
+      "amount_usd": 180,
+      "model": "gpt-4.1",
+      "args_hash": "0xrisk02"
+    },
+    {
+      "ts": "2026-12-28T11:02:00Z",
+      "tool": "api_call",
+      "chain": "ethereum",
+      "amount_usd": 180,
+      "model": "gpt-4.1",
+      "args_hash": "0xrisk03"
+    },
+    {
+      "ts": "2026-12-28T11:03:00Z",
+      "tool": "api_call",
+      "chain": "ethereum",
+      "amount_usd": 180,
+      "model": "gpt-4.1",
+      "args_hash": "0xrisk04"
+    },
+    {
+      "ts": "2026-12-28T11:04:00Z",
+      "tool": "api_call",
+      "chain": "ethereum",
+      "amount_usd": 180,
+      "model": "gpt-4.1",
+      "args_hash": "0xrisk05"
+    },
+    {
+      "ts": "2026-12-28T11:05:00Z",
+      "tool": "api_call",
+      "chain": "ethereum",
+      "amount_usd": 180,
+      "model": "gpt-4.1",
+      "args_hash": "0xrisk06"
+    }
+  ]
+}

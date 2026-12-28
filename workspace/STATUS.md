@@ -162,6 +162,24 @@ mcpguard doctor                               # 4/4 ok (en un proyecto con AGENT
 - Dist reconstruido: `python -m build` + `twine check` PASSED, `team.py` en el wheel.
 - Commit/push: `fcf18c3`. Árbol limpio; `billing/keys/` intacto.
 
+## SpendGuard MVP — 2026-12-28 (parte 5)
+
+- `spendguard/`: motor determinístico (`engine.py`) con reutilización real de
+  `burncap.detector.LoopDetector` (fallback: regla 3 repeticiones/60s, la más
+  estricta gana), fixtures 3 (`loop_infinite`, `risky_cap`,
+  `invalid_destination`), CLI (`cli.py`) y dashboard estático (`web/`, 3 vistas:
+  Connect/Paste, Spend vs Caps + timeline, Remediate + kill switch + compra USDT $49/$150).
+- Puerto navegador (`web/analyzer.js`) validado paridad con el motor Python en los
+  3 fixtures (riesgo, exposición, estados y loops idénticos).
+- Tests: **14 passed** (engine, paridad node/Python, assets estáticos).
+- E2E cobro simulado `e2e_payment_test.py`: **8/8 PASS** (factura $49 → verify → licencia
+  Ed25519 → `license verify` → Pro permite reports → free bloqueado; sin dinero real,
+  sin tocar `billing/keys/`).
+- Deploy Vercel Free (proyecto nuevo): **https://web-seven-kappa-68.vercel.app**
+  (200 en /, /index.html, /styles.css, /app.js, /analyzer.js, /config.js y los 3 fixtures).
+- Verificación en navegador real: click en `loop_infinite.json` → exposure $10.40, risk high, 1 loop.
+- Commit/push: `<hash>`. Árbol limpio; `billing/keys/` intacto.
+
 ## Siguiente paso manual prioritario
 1. Crear checkout en Polar.sh (tarjeta) y/o una factura PayGate USDT; pegar la URL en
    `landing/app.js` → `MCPGUARD_LINKS.pro`.

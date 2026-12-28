@@ -1,0 +1,90 @@
+{
+  "schema": "spendguard.input/1",
+  "config": {
+    "daily_cap_usd": 50,
+    "per_call_cap_usd": 10,
+    "allowed_destinations": [
+      "0x1111111111111111111111111111111111111111"
+    ],
+    "allowed_chains": [
+      "ethereum"
+    ],
+    "tool_costs_usd": {
+      "transfer": 0.4
+    }
+  },
+  "events": [
+    {
+      "ts": "2026-12-28T10:00:00Z",
+      "tool": "transfer",
+      "chain": "ethereum",
+      "to": "0x1111111111111111111111111111111111111111",
+      "amount_usd": 0.4,
+      "args_hash": "0xaaaa",
+      "model": "gpt-4.1"
+    },
+    {
+      "ts": "2026-12-28T10:00:05Z",
+      "tool": "transfer",
+      "chain": "ethereum",
+      "to": "0x1111111111111111111111111111111111111111",
+      "amount_usd": 0.4,
+      "args_hash": "0xaaaa",
+      "model": "gpt-4.1"
+    },
+    {
+      "ts": "2026-12-28T10:00:10Z",
+      "tool": "transfer",
+      "chain": "ethereum",
+      "to": "0x1111111111111111111111111111111111111111",
+      "amount_usd": 0.4,
+      "args_hash": "0xaaaa",
+      "model": "gpt-4.1"
+    },
+    {
+      "ts": "2026-12-28T10:00:15Z",
+      "tool": "transfer",
+      "chain": "ethereum",
+      "to": "0x1111111111111111111111111111111111111111",
+      "amount_usd": 0.4,
+      "args_hash": "0xaaaa",
+      "model": "gpt-4.1"
+    },
+    {
+      "ts": "2026-12-28T10:00:20Z",
+      "tool": "transfer",
+      "chain": "ethereum",
+      "to": "0x1111111111111111111111111111111111111111",
+      "amount_usd": 0.4,
+      "args_hash": "0xaaaa",
+      "model": "gpt-4.1"
+    },
+    {
+      "ts": "2026-12-28T10:00:25Z",
+      "tool": "transfer",
+      "chain": "ethereum",
+      "to": "0x1111111111111111111111111111111111111111",
+      "amount_usd": 0.4,
+      "args_hash": "0xaaaa",
+      "model": "gpt-4.1"
+    },
+    {
+      "ts": "2026-12-28T10:00:30Z",
+      "tool": "transfer",
+      "chain": "ethereum",
+      "to": "0x1111111111111111111111111111111111111111",
+      "amount_usd": 0.4,
+      "args_hash": "0xaaaa",
+      "model": "gpt-4.1"
+    },
+    {
+      "ts": "2026-12-28T10:00:35Z",
+      "tool": "transfer",
+      "chain": "ethereum",
+      "to": "0x1111111111111111111111111111111111111111",
+      "amount_usd": 0.4,
+      "args_hash": "0xaaaa",
+      "model": "gpt-4.1"
+    }
+  ]
+}

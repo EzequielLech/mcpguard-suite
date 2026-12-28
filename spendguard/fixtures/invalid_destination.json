@@ -1,0 +1,36 @@
+{
+  "schema": "spendguard.input/1",
+  "config": {
+    "daily_cap_usd": 200,
+    "per_call_cap_usd": 100,
+    "allowed_destinations": [
+      "0x1111111111111111111111111111111111111111"
+    ],
+    "allowed_chains": [
+      "ethereum"
+    ]
+  },
+  "events": [
+    {
+      "ts": "2026-12-28T12:00:00Z",
+      "tool": "transfer",
+      "chain": "ethereum",
+      "to": "0x1111111111111111111111111111111111111111",
+      "amount_usd": 20
+    },
+    {
+      "ts": "2026-12-28T12:01:00Z",
+      "tool": "transfer",
+      "chain": "ethereum",
+      "to": "0x1111111111111111111111111111111111111111",
+      "amount_usd": 20
+    },
+    {
+      "ts": "2026-12-28T12:02:00Z",
+      "tool": "transfer",
+      "chain": "ethereum",
+      "to": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "amount_usd": 200
+    }
+  ]
+}
