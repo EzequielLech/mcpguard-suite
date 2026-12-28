@@ -122,6 +122,25 @@ mcpguard doctor                               # 4/4 ok (en un proyecto con AGENT
   (`mcpguard-mcp`, `pip install mcpguard-suite`).
 - Commit/push: `3ebad2e`. `billing/keys/` intacto (0 coincidencias en remoto).
 
+## Landing rediseño (producción) — 2026-12-28
+
+- Rediseño completo de `landing/` en dirección técnica minimalista:
+  - `#0A0A0B`, bordes `rgba(255,255,255,.08)`, un solo acento `#22C55E` (CTA y PASS).
+  - Sin gradientes, sin glassmorphism/backdrop-filter, sin neón, sin emojis; Inter/system-ui
+    con tracking -0.03em y JetBrains Mono para comandos/salida.
+- Hero: headline al dolor, subheadline, línea de instalación con botón Copy, 2 CTA
+  (Pro $19 / Auditoría 48h $150) y terminal real con `[PASS]`, `[DRIFT]`, `[WARN]`.
+- Barra de métricas: 217 tests (35 suite + 182 upstream), 0 deps, Ed25519 offline, stdio MCP.
+- Tabla Before/After (4 filas), pricing con 2 tarjetas (Pro $19, Audit $150), sección
+  de instalación con 4 bloques copy, FAQ 4 preguntas, toggle EN/ES persistente.
+- Links de compra desde `config.js`: si están vacíos, el botón abre el canal de GitHub
+  y aparece un aviso discreto (`#checkout-state`), sin botones muertos.
+- `config.js` y `billing/keys/` no se tocaron (config vacía).
+- Deploy: misma producción `https://landing-three-coral-17.vercel.app`.
+  Verificado con curl: `/`, `/index.html`, `/styles.css`, `/app.js`, `/config.js` → 200.
+  Contenido nuevo confirmado en prod (headline, `#0A0A0B`, mcpguard-mcp).
+- Commit/push: `031bccd`.
+
 ## Siguiente paso manual prioritario
 1. Crear checkout en Polar.sh (tarjeta) y/o una factura PayGate USDT; pegar la URL en
    `landing/app.js` → `MCPGUARD_LINKS.pro`.
