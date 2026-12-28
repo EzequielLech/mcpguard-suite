@@ -96,6 +96,32 @@ mcpguard doctor                               # 4/4 ok (en un proyecto con AGENT
   `workspace/DIRECTORY_SUBMISSIONS.md` (incluye campos para Glama/Smithery/mcp.so
   y la advertencia de que esos directorios son de servidores).
 
+## MCP server (stdio) — 2026-12-28 (parte 3)
+
+- `suite/mcpguard/mcp_server.py` (nuevo): servidor MCP real, JSON-RPC 2.0 sobre
+  stdio, protocol 2024-11-05, **stdlib-only**. 5 tools:
+  `mcpguard_doctor` (report.collect), `oauth_scan` (mcp-oauth-doctor scan --json,
+  redactado), `sync_check` (harnesssync sync --check, drift/exit code),
+  `quota_report` (quotaguard config+ledger+summarize_entries, días 1–30),
+  `pro_status` (licencia offline Ed25519 + URL de compra).
+- stdout solo JSON-RPC; logs/warnings a stderr. Errores: -32602 tool/args,
+  -32601 método, -32700 parse. Notificaciones sin respuesta.
+- `mcpguard serve` en cli.py + entry point `mcpguard-mcp = mcpguard.mcp_server:main`
+  (pyproject). `__main__` guard para `python -m mcpguard.mcp_server`.
+- Tests: `suite/tests/test_mcp_server.py` (11 tests, subprocess real, stdin/stdout
+  JSON-RPC): initialize/tools/list, 5 tools, doctor estructurado, quota_report,
+  oauth_scan, sync_check, pro_status sin licencia (incluye landing), errores
+  -32602/-32601/-32700, notificaciones, stdout puro. **Total suite: 35/35.**
+- stdlib_guard: verde. Build: `python -m build` + `twine check` PASSED;
+  wheel incluye mcp_server.py y los dos entry points (verificado instalado).
+- `suite/directory/{server.json,glama.json,smithery.yaml}` actualizados:
+  start command `mcpguard-mcp`, keywords "mcp-server", homePage real.
+- `workspace/DIRECTORY_SUBMISSIONS.md`: ahora el producto **sí es un servidor
+  MCP**; el PR a awesome-mcp-sensors está en alcance, pero sigue bloqueado por
+  el backlink obligatorio a Glama. Comandos exactos incluidos
+  (`mcpguard-mcp`, `pip install mcpguard-suite`).
+- Commit/push: `3ebad2e`. `billing/keys/` intacto (0 coincidencias en remoto).
+
 ## Siguiente paso manual prioritario
 1. Crear checkout en Polar.sh (tarjeta) y/o una factura PayGate USDT; pegar la URL en
    `landing/app.js` → `MCPGUARD_LINKS.pro`.
