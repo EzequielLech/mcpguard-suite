@@ -38,6 +38,19 @@ Fecha: 2026-12-28 (hora Argentina)
 - [x] Temas/descripción del repo ajustados.
 - [ ] **Pendiente manual:** publish a PyPI (requiere token API) y activar enlaces de cobro.
 
+## Despliegue Vercel (2026-12-28)
+
+- Producción: **https://landing-three-coral-17.vercel.app** (Vercel Free, CLI 69.10.0, usuario `ezequiellich44-6335`).
+- Proyecto Vercel: `landing` (team `ezequeil-lech-proyect-s`), despliegue `landing-65ewrt3wn`.
+- Verificado con curl: `/` 200, `/index.html` 200, `/config.js` 200, `/app.js` 200, `/styles.css` 200.
+  (`/vercel.json` 404 es esperado: es config, no se sirve.)
+- Correcciones aplicadas para desplegar: `vercel.json` con patrones de header válidos
+  (se eliminaron `/*.js`/`/*.css` inválidos y se usó `/:path*`) y `cleanUrls: false`
+  para que `/index.html` devuelva 200 en vez de 308.
+- Repo: homepage y README actualizados con la URL; commit/push sin tocar `billing/keys/`.
+- Nota: el despliegue es por CLI (no Git-connected). Para auto-deploy en cada push:
+  `vercel git connect` o instalar la integración GitHub de Vercel.
+
 ## Verificación rápida
 ```bash
 cd "/d/agent web3/suite"

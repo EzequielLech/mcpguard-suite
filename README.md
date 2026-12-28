@@ -4,6 +4,10 @@ Producto: una CLI para sincronizar configs MCP, diagnosticar OAuth/tokens, cuida
 el presupuesto de contexto y gestionar perfiles de agente (Claude Code, Cursor,
 Codex, OpenCode).
 
+## Sitio en producción
+
+**https://landing-three-coral-17.vercel.app** — landing estática EN/ES, Vercel Free Tier (despliegue CLI verificado HTTP 200).
+
 ```
 landing/    sitio estático EN/ES listo para Vercel Free (+ perfil de GitHub)
 suite/      paquete Python: CLI unificado, licencias Ed25519, 4 herramientas vendorizadas
