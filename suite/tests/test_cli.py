@@ -50,7 +50,8 @@ def test_report_is_pro_gated(capsys):
     err = capsys.readouterr().err.lower()
     assert "pro/team feature" in err
     assert "upsell" not in err  # upsell is a separate line, not embedded in the error
-    assert "one-time $19-$29" in err.lower()
+    assert "team_policy" in err.lower()
+    assert "one-time $19" in err.lower()
 
 
 def test_report_works_with_license(tmp_path, monkeypatch, capsys):

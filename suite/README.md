@@ -10,12 +10,15 @@ mcpguard quota      compress/log tool output, token ledger, context guards      
 mcpguard profiles   create/switch/pin agent profiles, duplicate checks            (AgentProfiles)
 mcpguard doctor     run every tool's doctor and summarize
 mcpguard report     aggregated JSON/Markdown report (Pro)
+mcpguard team       init/check team policy (Pro, CI gate)
 mcpguard license    inspect/verify/mint licenses (mint is vendor-only)
 ```
 
 Free core: stdlib-only Python 3.10+, Windows PowerShell + Linux/WSL, no account,
-no telemetry. Pro/Team: multi-env sync, team CI policies, encrypted profiles,
-reports — unlocked offline with an Ed25519 license (`MCPG1.…`), no phone-home.
+no telemetry. Pro/Team ($19, one-time): JSON/MD reports + team policy CI gate
+(`mcpguard team init|check`, non-zero exit) — unlocked offline with an Ed25519
+license (`MCPG1.…`), no phone-home. Roadmap, not sold: multi-env sync, encrypted
+profile export/import, advanced quota rules.
 
 ## Quick start
 

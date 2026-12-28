@@ -91,6 +91,42 @@ def _cmd_report(args) -> int:
     return 0
 
 
+def _cmd_team(args) -> int:
+    """`mcpguard team init|check` — policy enforcement is Pro/Team."""
+    from .team import check_policy, load_policy, write_policy
+
+    if args.action == "init":
+        path = write_policy(args.policy)
+        print(f"policy written: {path}")
+        print("edit it, then run: mcpguard team check")
+        return 0
+
+    pro = Pro(current_license(getattr(args, "license_file", None)))
+    if not pro.allow("team_policy"):
+        raise ProFeatureError(
+            "'team_policy' is a Pro/Team feature. It adds a CI gate and team policy files.",
+            feature="team_policy",
+        )
+
+    try:
+        policy = load_policy(args.policy)
+    except (OSError, ValueError) as exc:
+        print(f"team check: {exc}", file=sys.stderr)
+        return 2
+
+    result = check_policy(policy, args.config or ["."])
+    if result["violations"]:
+        for violation in result["violations"]:
+            print(f"{violation['path']}\t{violation['server'] or '-'}\t{violation['rule']}\t{violation['message']}")
+        print(f"\n{result['scanned_configs']} config(s) scanned, {len(result['violations'])} violation(s).")
+        return 1
+
+    print(f"OK: {result['scanned_configs']} config(s) conform to the team policy.")
+    if result["skipped_configs"]:
+        print(f"skipped (unsupported/unreadable): {len(result['skipped_configs'])}")
+    return 0
+
+
 def _cmd_license(args) -> int:
     if args.license_action == "info":
         lic = current_license(args.license_file)
@@ -192,6 +228,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--out", help="write to file instead of stdout")
     p_rep.add_argument("--license-file", default=None)
 
+    p_team = sub.add_parser("team", help="team policy (Pro): init a policy, enforce it in CI")
+    p_team.add_argument("action", choices=["init", "check"])
+    p_team.add_argument("--policy", default=".mcpguard/team.json", help="policy path (default: .mcpguard/team.json)")
+    p_team.add_argument("--config", action="append", default=[], help="config file or directory (repeatable)")
+
     p_lic = sub.add_parser("license", help="inspect, verify or mint licenses")
     p_lic.add_argument("license_action", choices=["info", "verify", "create", "keygen"])
     p_lic.add_argument("key", nargs="?", help="license key (verify) or unused")
@@ -216,6 +257,8 @@ def main(argv: list[str] | None = None) -> int:
             from .mcp_server import serve_forever
 
             return serve_forever()
+        if args.tool == "team":
+            return _cmd_team(args)
         if args.tool == "doctor":
             return _cmd_doctor(args)
         if args.tool == "report":

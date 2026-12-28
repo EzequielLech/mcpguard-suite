@@ -15,11 +15,11 @@ window.MCPGUARD_I18N = {
     "hero.kicker": "Open-core MCP toolkit · Python 3.10+ · stdlib only · ships an MCP server",
     "hero.title": "Stop losing hours to broken MCP configs and leaked OAuth tokens.",
     "hero.subhead": "Single stdlib-only CLI & MCP server for Cursor, Claude Code, Codex & OpenCode. Windows & Linux.",
-    "hero.install-note": "Not yet on PyPI: run it from a checkout with git clone … && cd suite. No Node, no Docker, no account.",
+    "hero.install-note": "Runs today from GitHub (PyPI package still pending). Python 3.10+ and git required. No Node, no Docker, no account.",
     "hero.primary": "Get Pro — $19",
     "hero.secondary": "48h Audit — $150",
     "hero.note": "Output shape from this repo's CLI; secrets are never printed.",
-    "metrics.tests": "tests passing (35 suite + 182 upstream)",
+    "metrics.tests": "tests passing (42 suite + 182 upstream)",
     "metrics.deps": "external dependencies in the core",
     "metrics.license": "offline licenses, no phone-home",
     "metrics.mcp": "MCP server included (JSON-RPC 2.0)",
@@ -41,7 +41,8 @@ window.MCPGUARD_I18N = {
     "pricing.per": "USD/USDT, one-time",
     "pricing.pro": "Get Pro — $19",
     "pricing.audit": "Book the audit — $150",
-    "pricing.pronote": "Also $29 for team/enterprise bundles. License file MCPG1.…, verified offline.",
+    "pricing.pronote": "One-time payment, no subscription. License file MCPG1.…, verified offline.",
+    "pricing.roadmap": "Roadmap (not included in $19): multi-environment sync, encrypted profile export/import, advanced quota rules.",
     "pricing.auditnote": "Best for broken setups, token incidents, or a repo you are about to ship.",
     "pricing.note": "Free core: MIT, no card. Checkout supports USDT (non-custodial) and, via Polar.sh (Merchant of Record), card payments in USD.",
     "pricing.checkout-pending": "Checkout URL not configured yet: the button opens the GitHub channel instead. Set it in landing/config.js.",
@@ -58,6 +59,9 @@ window.MCPGUARD_I18N = {
     "buy.buy": "Get Pro — $19 USDT/USD",
     "buy.audit": "Audit/Fix Express — $150",
     "buy.polar": "Card payments: Polar.sh (Merchant of Record). Crypto: non-custodial USDT invoice.",
+    "buy.what": "What happens after you pay",
+    "buy.methods": "Methods: card in USD via Polar.sh; USDT (no-custodial) on a low-cost network. Receipt: Polar receipt by email; USDT invoice confirmation by reply. Refund: Pro licenses are non-refundable after delivery; if the delivered audit does not cover the agreed scope, we redo it once within 7 days.",
+    "buy.invoice": "Request an invoice / direct USDT checkout — opens a prefilled GitHub issue (no secrets in the issue).",
     "faq.title": "Short answers",
     "faq.q1": "Does it send my tokens or configs to the cloud?",
     "faq.a1": "No. The free core is stdlib-only and local. Pro license verification is offline: the public key is compiled in, and there is no telemetry.",
@@ -77,11 +81,11 @@ window.MCPGUARD_I18N = {
     "hero.kicker": "Kit MCP open-core · Python 3.10+ · solo stdlib · incluye servidor MCP",
     "hero.title": "Deja de perder horas con configs MCP rotas y tokens OAuth filtrados.",
     "hero.subhead": "CLI y servidor MCP 100% stdlib para Cursor, Claude Code, Codex y OpenCode. Windows y Linux.",
-    "hero.install-note": "Aún no en PyPI: ejecútalo desde un checkout con git clone … && cd suite. Sin Node, sin Docker, sin cuenta.",
+    "hero.install-note": "Funciona hoy desde GitHub (el paquete de PyPI aún no existe). Requiere Python 3.10+ y git. Sin Node, sin Docker, sin cuenta.",
     "hero.primary": "Pro — $19",
     "hero.secondary": "Auditoría 48h — $150",
     "hero.note": "Forma de salida de la CLI de este repo; los secretos nunca se imprimen.",
-    "metrics.tests": "tests verdes (35 suite + 182 upstream)",
+    "metrics.tests": "tests verdes (42 suite + 182 upstream)",
     "metrics.deps": "dependencias externas en el core",
     "metrics.license": "licencias offline, sin telefonía",
     "metrics.mcp": "servidor MCP incluido (JSON-RPC 2.0)",
@@ -103,7 +107,8 @@ window.MCPGUARD_I18N = {
     "pricing.per": "USD/USDT, pago único",
     "pricing.pro": "Pro — $19",
     "pricing.audit": "Reserva la auditoría — $150",
-    "pricing.pronote": "También $29 para equipos/empresas. Licencia MCPG1.…, verificada offline.",
+    "pricing.pronote": "Pago único, sin suscripción. Licencia MCPG1.…, verificada offline.",
+    "pricing.roadmap": "Hoja de ruta (no incluido en $19): sincronización multi-entorno, exportación/importación cifrada de perfiles, reglas avanzadas de cuota.",
     "pricing.auditnote": "Ideal para configuraciones rotas, incidentes de tokens o un repo que vas a publicar.",
     "pricing.note": "Core gratis: MIT, sin tarjeta. El checkout soporta USDT (no custodial) y, vía Polar.sh (Merchant of Record), tarjeta en USD.",
     "pricing.checkout-pending": "Aún no hay URL de checkout: el botón abre el canal de GitHub. Configúrala en landing/config.js.",
@@ -120,6 +125,9 @@ window.MCPGUARD_I18N = {
     "buy.buy": "Pro — $19 USDT/USD",
     "buy.audit": "Audit/Fix Express — $150",
     "buy.polar": "Tarjeta: Polar.sh (Merchant of Record). Cripto: factura USDT no custodial.",
+    "buy.what": "Qué pasa después de pagar",
+    "buy.methods": "Métodos: tarjeta en USD vía Polar.sh; USDT (no custodial) en una red de bajo costo. Comprobante: recibo de Polar por correo; confirmación de factura USDT por respuesta. Reembolso: las licencias Pro no son reembolsables tras la entrega; si la auditoría no cubre el alcance acordado, se repite una vez en 7 días.",
+    "buy.invoice": "Solicitar factura / checkout USDT directo — abre un issue de GitHub con datos prellenados (sin secretos).",
     "faq.title": "Respuestas cortas",
     "faq.q1": "¿Envían mis tokens o configs a la nube?",
     "faq.a1": "No. El core gratuito es solo stdlib y local. La verificación de Pro es offline: la clave pública va compilada y no hay telemetría.",
@@ -151,13 +159,25 @@ window.MCPGUARD_I18N = {
   var state = document.getElementById("checkout-state");
   if (state && anyMissing) state.hidden = false;
 
-  // Copy buttons: Clipboard API with a textarea fallback.
+  function fallback(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var text = btn.getAttribute("data-copy") || "";
+      var original = btn.textContent;
       var done = function () {
-        var original = btn.textContent;
-        btn.textContent = "Copied";
+        btn.textContent = lang === "es" ? "Copiado" : "Copied";
         btn.classList.add("copied");
         setTimeout(function () {
           btn.textContent = original;
@@ -171,19 +191,6 @@ window.MCPGUARD_I18N = {
       }
     });
   });
-
-  function fallback(text, done) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
-    document.body.removeChild(ta);
-    done();
-  }
 
   var lang = "en";
   try { lang = localStorage.getItem("mcpguard-lang") || "en"; } catch (e) {}

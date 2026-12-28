@@ -38,10 +38,10 @@
         <p class="subhead" data-i18n="hero.subhead">Single stdlib-only CLI &amp; MCP server for Cursor, Claude Code, Codex &amp; OpenCode. Windows &amp; Linux.</p>
 
         <div class="install-line">
-          <code id="install-cmd">pip install mcpguard-suite</code>
-          <button class="copy" type="button" data-copy="pip install mcpguard-suite" data-i18n="copy">Copy</button>
+          <code id="install-cmd">pip install "git+https://github.com/EzequielLech/mcpguard-suite.git"</code>
+          <button class="copy" type="button" data-copy="pip install &quot;git+https://github.com/EzequielLech/mcpguard-suite.git&quot;" data-i18n="copy">Copy</button>
         </div>
-        <p class="fine" data-i18n="hero.install-note">Not yet on PyPI: run it from a checkout with <code>git clone … &amp;&amp; cd suite</code>. No Node, no Docker, no account.</p>
+        <p class="fine" data-i18n="hero.install-note">Runs today from GitHub (PyPI package still pending). Python 3.10+ and git required. No Node, no Docker, no account.</p>
 
         <div class="cta-row">
           <a class="btn primary" href="#pricing" data-i18n="hero.primary">Get Pro — $19</a>
@@ -89,7 +89,7 @@ saved             1.8k est.</code></pre>
 
   <section class="metrics" aria-label="Verified facts">
     <div class="wrap metrics-grid">
-      <div class="metric"><span class="num">217</span><span class="lbl" data-i18n="metrics.tests">tests passing (35 suite + 182 upstream)</span></div>
+      <div class="metric"><span class="num">224</span><span class="lbl" data-i18n="metrics.tests">tests passing (42 suite + 182 upstream)</span></div>
       <div class="metric"><span class="num">0</span><span class="lbl" data-i18n="metrics.deps">external dependencies in the core</span></div>
       <div class="metric"><span class="num">Ed25519</span><span class="lbl" data-i18n="metrics.license">offline licenses, no phone-home</span></div>
       <div class="metric"><span class="num">stdio</span><span class="lbl" data-i18n="metrics.mcp">MCP server included (JSON-RPC 2.0)</span></div>
@@ -137,14 +137,14 @@ saved             1.8k est.</code></pre>
           <h3>Pro / Team</h3>
           <p class="amount">$19 <span class="per" data-i18n="pricing.per">USD/USDT, one-time</span></p>
           <ul class="ticks tight">
-            <li>Multi-environment sync from one source</li>
-            <li>Team policies + CI drift gate</li>
-            <li>Encrypted profile export/import</li>
-            <li>JSON/Markdown reports</li>
-            <li>Advanced quota rules</li>
+            <li>JSON/Markdown reports across all four tools</li>
+            <li>Team policy CI gate: <code>mcpguard team init</code> + <code>check</code> with non-zero exit</li>
+            <li>Entitlement-aware CLI errors that say exactly what is missing</li>
+            <li>Offline Ed25519 license, no phone-home</li>
           </ul>
+          <p class="fine" data-i18n="pricing.roadmap">Roadmap (not included in $19): multi-environment sync, encrypted profile export/import, advanced quota rules.</p>
           <a class="btn primary wide" href="#buy" data-buy="pro" data-i18n="pricing.pro">Get Pro — $19</a>
-          <p class="fine" data-i18n="pricing.pronote">Also $29 for team/enterprise bundles. License file <code>MCPG1.…</code>, verified offline.</p>
+          <p class="fine" data-i18n="pricing.pronote">One-time payment, no subscription. License file <code>MCPG1.…</code>, verified offline.</p>
         </article>
 
         <article class="price">
@@ -207,7 +207,18 @@ mcpguard quota snippet</code></pre><button class="copy" type="button" data-copy=
         <a class="btn primary" href="#buy" data-buy="pro" data-i18n="buy.buy">Get Pro — $19 USDT/USD</a>
         <a class="btn ghost" href="#buy" data-buy="audit" data-i18n="buy.audit">Audit/Fix Express — $150</a>
       </div>
-      <p class="fine center" data-i18n="buy.polar">Card payments: Polar.sh (Merchant of Record). Crypto: non-custodial USDT invoice.</p>
+
+      <div class="afterpay">
+        <h3 data-i18n="buy.what">What happens after you pay</h3>
+        <ol class="steps">
+          <li data-i18n="buy.s1">You pay by card (Polar.sh, Merchant of Record) or USDT (non-custodial invoice to the merchant wallet).</li>
+          <li data-i18n="buy.s2">Payment is verified (Polar webhook or on-chain invoice verification). Email alone is not treated as proof.</li>
+          <li data-i18n="buy.s3">You receive your <code>MCPG1.…</code> license key instantly (Pro) or a booked audit slot with scope and dates (48h audit).</li>
+          <li data-i18n="buy.s4">Activate offline: <code>mcpguard license info</code>, or set <code>MCPG_LICENSE</code>. No server call, no subscription.</li>
+        </ol>
+        <p class="fine" data-i18n="buy.methods"><b>Methods:</b> card in USD via Polar.sh; USDT (no-custodial) on a low-cost network. <b>Receipt:</b> Polar receipt by email; USDT invoice confirmation by reply. <b>Refund:</b> Pro licenses are non-refundable after delivery; if the delivered audit does not cover the agreed scope, we redo it once within 7 days.</p>
+        <p class="fine"><a href="https://github.com/EzequielLech/mcpguard-suite/issues/new?template=buyer-invoice.md" data-i18n="buy.invoice">Request an invoice / direct USDT checkout</a> — opens a prefilled GitHub issue (no secrets in the issue).</p>
+      </div>
     </div>
   </section>
 

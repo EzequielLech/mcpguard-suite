@@ -395,3 +395,14 @@ details p { margin: 0.6rem 0 0; color: var(--muted); max-width: 75ch; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* after-purchase block */
+.afterpay {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+.afterpay h3 { font-size: 1rem; margin: 0 0 0.75rem; }
+.afterpay .steps { margin: 0 0 1rem; }
+.afterpay .fine { margin: 0.6rem 0 0; }

@@ -91,7 +91,7 @@ def _client() -> PayGateClient:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="paygate", help="Create/verify PayGate USDT invoices.")
+    parser = argparse.ArgumentParser(prog="paygate", description="Create/verify PayGate USDT invoices.")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_create = sub.add_parser("create", help="create a hosted checkout invoice")

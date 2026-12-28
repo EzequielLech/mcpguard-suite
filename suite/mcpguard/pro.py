@@ -16,8 +16,9 @@ from .license import License, load_license_from_env, load_license_from_file
 __all__ = ["Pro", "ProFeatureError", "PRO_UPSELL", "reset_cache", "current_license"]
 
 PRO_UPSELL = (
-    "Pro/Team: multi-env sync, team CI policies, encrypted profiles, JSON/MD reports. "
-    "One-time $19-$29 USDT -- run `mcpguard license info` for details."
+    "Pro/Team: JSON/MD reports + team policy CI gate (team_policy). "
+    "One-time $19 USDT/USD -- run `mcpguard license info` for details. "
+    "Roadmap (not included): multi-env sync, encrypted profiles, advanced quota rules."
 )
 
 _UNSET = object()

@@ -31,7 +31,7 @@ from mcpguard.license import (  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="issue_license", help="Issue an MCPG1 license (vendor-only).")
+    parser = argparse.ArgumentParser(prog="issue_license", description="Issue an MCPG1 license (vendor-only).")
     parser.add_argument("--features", required=True, help=f"comma-separated subset of {sorted(PRO_FEATURES)} or 'all'")
     parser.add_argument("--holder", required=True, help="buyer/team label (e.g. email or company)")
     parser.add_argument("--expires", default="", help="ISO date (YYYY-MM-DD) or empty for never")
