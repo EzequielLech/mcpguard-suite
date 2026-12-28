@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install test runner
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Suite tests (CLI, licenses, Ed25519 KAT)
+        run: python -m pytest suite/tests -q
+
+      # Each upstream repo keeps its own pytest config; run them in place.
+      - name: harnesssync (44 tests)
+        working-directory: suite/packages/harnesssync
+        run: python -m pytest tests -q
+
+      - name: mcp-oauth-doctor (23 tests)
+        working-directory: suite/packages/mcp_oauth_doctor
+        run: python -m pytest tests -q
+
+      - name: quotaguard (70 tests)
+        working-directory: suite/packages/quotaguard
+        run: python -m pytest tests -q
+
+      - name: agentprofiles (45 tests)
+        working-directory: suite/packages/agentprofiles
+        run: python -m pytest tests -q
+
+      - name: Stdlib-only guard for the core CLI
+        run: python suite/scripts/stdlib_guard.py

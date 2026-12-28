@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcpguard-suite"
+version = "0.1.0"
+description = "One CLI for MCP config sync, OAuth/token hygiene, quota guards and agent profiles across Claude Code, Cursor, Codex and OpenCode."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ezevillafanelich" }]
+keywords = ["mcp", "model-context-protocol", "claude-code", "cursor", "codex", "opencode", "oauth", "developer-tools"]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+mcpguard = "mcpguard.cli:main"
+
+[tool.setuptools]
+packages = [
+    "mcpguard",
+    "mcpguard.vendor",
+    "mcpguard.vendor.pure25519",
+    "packages",
+    "packages.harnesssync",
+    "packages.harnesssync.harnesssync",
+    "packages.mcp_oauth_doctor",
+    "packages.mcp_oauth_doctor.mcp_oauth_doctor",
+    "packages.quotaguard",
+    "packages.quotaguard.quotaguard",
+    "packages.agentprofiles",
+    "packages.agentprofiles.agentprofiles",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [
+    ".",
+    "packages",
+    "packages/harnesssync/harnesssync",
+    "packages/mcp_oauth_doctor/mcp_oauth_doctor",
+    "packages/quotaguard/quotaguard",
+    "packages/agentprofiles/agentprofiles",
+]
+addopts = "-q"

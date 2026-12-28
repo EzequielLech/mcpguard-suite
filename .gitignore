@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.DS_Store
+
+# Never commit license signing material or live customer data.
+billing/keys/private_seed.hex
+*.lic
+*.pem
+
+# Local-only notes/archives are kept out of the product repo.
+archive/git-history/

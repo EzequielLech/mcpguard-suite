@@ -1,0 +1,9 @@
+startCommand:
+  type: stdio
+  commandSyntax: python -m mcpguard doctor
+  commandFunction: |-
+    (config) => "python -m mcpguard doctor"
+configSchema:
+  type: object
+  properties: {}
+exampleConfig: {}

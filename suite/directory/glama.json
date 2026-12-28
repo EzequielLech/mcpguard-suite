@@ -1,0 +1,5 @@
+{
+  "maintainers": ["EzequielLech"],
+  "repository": "https://github.com/EzequielLech/mcpguard-suite",
+  "description": "One CLI for MCP config sync, OAuth/token hygiene, quota guards and agent profiles."
+}

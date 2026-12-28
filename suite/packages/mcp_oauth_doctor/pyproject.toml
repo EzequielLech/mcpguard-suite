@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-oauth-doctor"
+version = "0.1.0"
+description = "Diagnose and safely fix common OAuth/token mistakes in MCP client configs. Stdlib only, zero network."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+mcp-oauth-doctor = "mcp_oauth_doctor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mcp_oauth_doctor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
