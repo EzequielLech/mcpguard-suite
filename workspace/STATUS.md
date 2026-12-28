@@ -141,6 +141,27 @@ mcpguard doctor                               # 4/4 ok (en un proyecto con AGENT
   Contenido nuevo confirmado en prod (headline, `#0A0A0B`, mcpguard-mcp).
 - Commit/push: `031bccd`.
 
+## Mercado y correcciones de producto — 2026-12-28 (parte 4)
+
+- `workspace/MARKET_REALITY_CHECK.md`: investigación real (competencia sync/OAuth/quota,
+  fees Polar, PayGate 0%, flujo click→licencia, veredicto $19 vs $150).
+  Hallazgo clave: solo `reports` estaba gateado; los demás features Pro eran claims.
+- Implementado: `suite/mcpguard/team.py` (política: transports, https, secretos
+  literales, allowed_servers) + `mcpguard team init|check` gateado por Pro
+  (`team_policy`, exit 1 si hay violaciones, 2 si falta política/licencia).
+  7 tests nuevos → suite 42/42 (224 con 182 upstream).
+- Bugs reales encontrados por el E2E: `argparse.ArgumentParser(help=...)` en
+  `billing/paygate.py` e `issue_license.py` (rompían toda ejecución) → corregidos.
+- `billing/e2e_local_test.py`: 8/8 PASS (stub PayGate → invoice → verify → licencia
+  Ed25519 → `license verify` → Pro permite reports/team_policy → free bloqueado).
+  No mueve dinero, no toca `billing/keys/` (lee la seed, escribe la licencia en /tmp).
+- Landing: instalación que funciona hoy (`pip install "git+https://..."`), claims de
+  Pro alineados a lo implementado, Roadmap explícito, bloque "qué pasa después de
+  pagar" (métodos, comprobante, reembolso), flujo "solicitar factura" vía
+  `.github/ISSUE_TEMPLATE/buyer-invoice.md`, métricas 224.
+- Dist reconstruido: `python -m build` + `twine check` PASSED, `team.py` en el wheel.
+- Commit/push: `fcf18c3`. Árbol limpio; `billing/keys/` intacto.
+
 ## Siguiente paso manual prioritario
 1. Crear checkout en Polar.sh (tarjeta) y/o una factura PayGate USDT; pegar la URL en
    `landing/app.js` → `MCPGUARD_LINKS.pro`.
