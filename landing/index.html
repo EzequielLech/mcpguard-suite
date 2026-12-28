@@ -3,199 +3,239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mcpguard-suite — one CLI for MCP config sync, OAuth hygiene and quota guards</title>
-<meta name="description" content="Stop fixing broken MCP configs and leaking OAuth tokens across Cursor, Claude Code, Codex and OpenCode. stdlib-only Python CLI: sync, OAuth doctor, quota guard, profiles. Offline Ed25519 licenses.">
-<meta name="theme-color" content="#0b1020">
+<title>mcpguard-suite — stop losing hours to broken MCP configs and leaked OAuth tokens</title>
+<meta name="description" content="Single stdlib-only CLI and MCP server for MCP config sync, OAuth/token hygiene, quota guards and agent profiles across Cursor, Claude Code, Codex and OpenCode. Windows & Linux. Offline Ed25519 licenses.">
+<meta name="theme-color" content="#0A0A0B">
 <meta property="og:title" content="mcpguard-suite">
-<meta property="og:description" content="One CLI. Four tools. Zero secrets in your configs.">
+<meta property="og:description" content="One stdlib-only CLI and MCP server for MCP configs, OAuth hygiene, quota guards and agent profiles.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#top">mcpguard<span>-suite</span></a>
     <nav aria-label="Main">
-      <a href="#tools" data-i18n="nav.tools">Tools</a>
+      <a href="#before" data-i18n="nav.before">Before / After</a>
       <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
       <a href="#install" data-i18n="nav.install">Install</a>
     </nav>
     <div class="nav-right">
-      <button id="lang-toggle" class="ghost" type="button" aria-label="Toggle language">ES</button>
-      <a class="btn primary" href="#pricing" data-i18n="nav.cta">Get Pro</a>
+      <button id="lang-toggle" class="lang" type="button" aria-label="Switch language">ES</button>
+      <a class="btn primary" href="#pricing" data-i18n="nav.cta">Get Pro — $19</a>
     </div>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
+<main id="main">
+  <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="kicker" data-i18n="hero.kicker">Open-core MCP toolkit · Python 3.10+ · stdlib only</p>
-        <h1 data-i18n="hero.title">Stop fixing broken MCP configs and leaking OAuth tokens across Cursor, Claude Code &amp; Codex.</h1>
-        <p class="lead" data-i18n="hero.lead">
-          mcpguard-suite is one command that compiles your instructions and MCP servers to every editor,
-          scans configs for token leaks and unsafe OAuth wiring, guards your context budget, and manages
-          agent profiles — with actionable errors that say exactly what to fix.
-        </p>
-        <div class="cta-row">
-          <a class="btn primary" href="#install" data-i18n="hero.cta">Install it</a>
-          <a class="btn ghost" href="#pricing" data-i18n="hero.secondary">See pricing</a>
+        <p class="kicker" data-i18n="hero.kicker">Open-core MCP toolkit · Python 3.10+ · stdlib only · ships an MCP server</p>
+        <h1 data-i18n="hero.title">Stop losing hours to broken MCP configs and leaked OAuth tokens.</h1>
+        <p class="subhead" data-i18n="hero.subhead">Single stdlib-only CLI &amp; MCP server for Cursor, Claude Code, Codex &amp; OpenCode. Windows &amp; Linux.</p>
+
+        <div class="install-line">
+          <code id="install-cmd">pip install mcpguard-suite</code>
+          <button class="copy" type="button" data-copy="pip install mcpguard-suite" data-i18n="copy">Copy</button>
         </div>
+        <p class="fine" data-i18n="hero.install-note">Not yet on PyPI: run it from a checkout with <code>git clone … &amp;&amp; cd suite</code>. No Node, no Docker, no account.</p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#pricing" data-i18n="hero.primary">Get Pro — $19</a>
+          <a class="btn ghost" href="#pricing" data-i18n="hero.secondary">48h Audit — $150</a>
+        </div>
+
         <ul class="ticks">
-          <li>stdlib-only core (no <code>pip install</code> surprises)</li>
+          <li>stdlib-only core, no runtime dependencies</li>
           <li>Windows PowerShell + Linux/WSL</li>
           <li>offline Ed25519 license verification (no phone-home)</li>
-          <li>182 upstream tests green across the four tools</li>
+          <li>real MCP server over stdio, same code</li>
         </ul>
       </div>
-      <div class="hero-term">
-        <div class="term-bar"><span></span><span></span><span></span><small>mcpguard doctor</small></small></div>
-<pre><code>$ mcpguard doctor
 
-# mcpguard-suite report
+      <div class="hero-term" aria-label="Example mcpguard doctor output">
+        <div class="term-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <small>mcpguard doctor</small>
+        </div>
+<pre><code><span class="cmd">$ mcpguard doctor</span>
 
-- license: free tier
-- healthy: yes
+<span class="dim"># mcpguard-suite report</span>
+license        free tier
+healthy        <span class="st pass">[PASS]</span>
 
-| tool              | version | doctor |
-|-------------------|---------|--------|
-| harnesssync       | 0.1.0   | ok     |
-| mcp-oauth-doctor  | 0.1.0   | ok     |
-| quotaguard        | 0.3.0   | ok     |
-| agentprofiles     | 0.1.0   | ok    </code></pre>
-        <p class="term-note" data-i18n="hero.note">Real output from this repository's CI, not a mockup.</p>
+<span class="dim">tool              version  doctor</span>
+<span class="dim">----------------  -------  ------</span>
+harnesssync       0.1.0    <span class="st pass">[PASS]</span>
+mcp-oauth-doctor  0.1.0    <span class="st pass">[PASS]</span>
+quotaguard        0.3.0    <span class="st pass">[PASS]</span>
+agentprofiles     0.1.0    <span class="st pass">[PASS]</span>
+
+<span class="dim">$ mcpguard oauth scan</span>
+<span class="dim"># configs scanned: 3 · findings: 1</span>
+cursor.json       token_expired        <span class="st warn">[DRIFT]</span>
+<span class="dim">value redacted: true</span>
+
+<span class="dim">$ mcpguard quota report</span>
+today             634 / 700 tokens   <span class="st warn">[WARN]</span>
+saved             1.8k est.</code></pre>
+        <p class="term-note" data-i18n="hero.note">Output shape from this repo's CLI; secrets are never printed.</p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="tools">
+  <section class="metrics" aria-label="Verified facts">
+    <div class="wrap metrics-grid">
+      <div class="metric"><span class="num">217</span><span class="lbl" data-i18n="metrics.tests">tests passing (35 suite + 182 upstream)</span></div>
+      <div class="metric"><span class="num">0</span><span class="lbl" data-i18n="metrics.deps">external dependencies in the core</span></div>
+      <div class="metric"><span class="num">Ed25519</span><span class="lbl" data-i18n="metrics.license">offline licenses, no phone-home</span></div>
+      <div class="metric"><span class="num">stdio</span><span class="lbl" data-i18n="metrics.mcp">MCP server included (JSON-RPC 2.0)</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="before">
     <div class="wrap">
-      <h2 data-i18n="tools.title">One CLI, four tools, no duplication</h2>
-      <p class="muted" data-i18n="tools.lead">Each sub-command delegates to the tool that already works. The suite adds a single surface, entitlement checks and aggregation.</p>
-      <div class="grid">
-        <article class="card">
-          <h3>mcpguard sync</h3>
-          <p data-i18n="tools.sync">Compile one AGENTS.md + MCP source into Claude Code, Codex, Cursor and OpenCode configs. <code>--check</code> is a CI gate that exits 1 on drift.</p>
-        </article>
-        <article class="card">
-          <h3>mcpguard oauth</h3>
-          <p data-i18n="tools.oauth">Scan MCP configs for secrets and unsafe OAuth wiring, then apply safe fixes with <code>.bak</code> backups. Output is redacted by design.</p>
-        </article>
-        <article class="card">
-          <h3>mcpguard quota</h3>
-          <p data-i18n="tools.quota">Compress tool output before it hits context, log it, and inspect token estimates from a local ledger.</p>
-        </article>
-        <article class="card">
-          <h3>mcpguard profiles</h3>
-          <p data-i18n="tools.profiles">Create, switch and pin agent profiles, with duplicate-MCP and path checks.</p>
-        </article>
+      <h2 data-i18n="before.title">The daily friction, and the one-command fix</h2>
+      <p class="muted lead" data-i18n="before.lead">Same source of truth, same command, four editors. No manual copying, no secrets in logs, no guessing why the quota ballooned.</p>
+
+      <div class="ba" role="table" aria-label="Before and after">
+        <div class="ba-head">
+          <span data-i18n="before.h1">Without mcpguard</span>
+          <span data-i18n="before.h2">With mcpguard</span>
+        </div>
+        <div class="ba-row">
+          <div class="ba-cell problem" data-i18n="before.r1a">Add an MCP server in Cursor; it is missing in Claude Code and Codex. You hand-edit two more files.</div>
+          <div class="ba-cell fix" data-i18n="before.r1b"><code>mcpguard sync</code> compiles one source into all four targets. <code>--check</code> fails CI on drift.</div>
+        </div>
+        <div class="ba-row">
+          <div class="ba-cell problem" data-i18n="before.r2a">A token appears in a log, a screenshot or a GitHub issue.</div>
+          <div class="ba-cell fix" data-i18n="before.r2b"><code>mcpguard oauth scan</code> redacts by design; safe fixes write a <code>.bak</code> first.</div>
+        </div>
+        <div class="ba-row">
+          <div class="ba-cell problem" data-i18n="before.r3a">A tool returns megabytes, context fills, the session slows or the API denies the call.</div>
+          <div class="ba-cell fix" data-i18n="before.r3b"><code>mcpguard quota hook</code> compresses before context and keeps a local ledger with a daily budget.</div>
+        </div>
+        <div class="ba-row">
+          <div class="ba-cell problem" data-i18n="before.r4a">You cannot tell whether the whole setup is healthy.</div>
+          <div class="ba-cell fix" data-i18n="before.r4b"><code>mcpguard doctor</code> aggregates all four tools and exits non-zero on failure.</div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section alt" id="pricing">
     <div class="wrap">
-      <h2 data-i18n="pricing.title">Free core, paid Pro/Team</h2>
-      <p class="muted" data-i18n="pricing.lead">The free tools stay free and open source. Pro is a one-time license, verified offline with Ed25519 — no account, no server.</p>
+      <h2 data-i18n="pricing.title">Simple pricing, one-time</h2>
+      <p class="muted lead" data-i18n="pricing.lead">Free core stays open source. Pro is a one-time license verified offline — no account, no subscription, no server.</p>
+
       <div class="pricing-grid">
-        <article class="price">
-          <h3>Free</h3>
-          <p class="amount">$0</p>
-          <ul>
-            <li>Single-environment sync</li>
-            <li>OAuth/token diagnosis (redacted)</li>
-            <li>Basic quota/context guard</li>
-            <li>Basic profile management</li>
-            <li><code>mcpguard doctor</code></li>
-          </ul>
-          <a class="btn ghost wide" href="#install" data-i18n="pricing.free">Install free</a>
-        </article>
         <article class="price featured">
+          <p class="tag" data-i18n="pricing.tag">Most common</p>
           <h3>Pro / Team</h3>
-          <p class="amount">$19<span class="per"> USD/USDT, one-time</span></p>
-          <ul>
+          <p class="amount">$19 <span class="per" data-i18n="pricing.per">USD/USDT, one-time</span></p>
+          <ul class="ticks tight">
             <li>Multi-environment sync from one source</li>
-            <li>Team policies + CI check</li>
+            <li>Team policies + CI drift gate</li>
             <li>Encrypted profile export/import</li>
             <li>JSON/Markdown reports</li>
             <li>Advanced quota rules</li>
           </ul>
-          <a class="btn primary wide" href="#buy" data-i18n="pricing.pro">Buy Pro</a>
-          <p class="fine" data-i18n="pricing.pronote">Also $29 for team/enterprise bundles. License file: <code>MCPG1.…</code>, valid offline.</p>
+          <a class="btn primary wide" href="#buy" data-buy="pro" data-i18n="pricing.pro">Get Pro — $19</a>
+          <p class="fine" data-i18n="pricing.pronote">Also $29 for team/enterprise bundles. License file <code>MCPG1.…</code>, verified offline.</p>
         </article>
+
         <article class="price">
-          <h3>Audit / Fix Express</h3>
-          <p class="amount">$150<span class="per"> USD/USDT</span></p>
-          <ul>
-            <li>48h turnaround</li>
-            <li>Your configs, diagnosed and fixed</li>
+          <h3>MCP Audit &amp; Fix 48h</h3>
+          <p class="amount">$150 <span class="per" data-i18n="pricing.per">USD/USDT, one-time</span></p>
+          <ul class="ticks tight">
+            <li>Direct audit of your MCP server/configs</li>
+            <li>OAuth and drift correction</li>
+            <li>Deterministic hardening checklist</li>
             <li>Written report + patch notes</li>
-            <li>Best for broken setups and token incidents</li>
+            <li>48h turnaround</li>
           </ul>
-          <a class="btn ghost wide" href="#buy" data-i18n="pricing.audit">Request audit</a>
+          <a class="btn ghost wide" href="#buy" data-buy="audit" data-i18n="pricing.audit">Book the audit — $150</a>
+          <p class="fine" data-i18n="pricing.auditnote">Best for broken setups, token incidents, or a repo you are about to ship.</p>
         </article>
       </div>
-      <p class="fine center" data-i18n="pricing.tax">Prices in USD; checkout supports USDT (non-custodial) and, via Polar.sh (Merchant of Record), card payments in USD.</p>
+
+      <p class="fine center" data-i18n="pricing.note">Free core: MIT, no card. Checkout supports USDT (non-custodial) and, via Polar.sh (Merchant of Record), card payments in USD.</p>
+      <p class="checkout-state fine center" id="checkout-state" hidden data-i18n="pricing.checkout-pending">Checkout URL not configured yet: the button opens the GitHub channel instead. Set it in <code>landing/config.js</code>.</p>
     </div>
   </section>
 
   <section class="section" id="install">
     <div class="wrap">
-      <h2 data-i18n="install.title">Install in one minute</h2>
+      <h2 data-i18n="install.title">Install and run in one minute</h2>
       <div class="install-grid">
         <div>
           <h3 data-i18n="install.py">From PyPI (when published)</h3>
-<pre><code>pip install mcpguard-suite
+          <div class="code-block"><pre><code>pip install mcpguard-suite
 mcpguard --version
-mcpguard doctor</code></pre>
+mcpguard doctor</code></pre><button class="copy" type="button" data-copy="pip install mcpguard-suite&#10;mcpguard --version&#10;mcpguard doctor">Copy</button></div>
+
           <h3 data-i18n="install.src">From a checkout (stdlib only)</h3>
-<pre><code>git clone https://github.com/EzequielLech/mcpguard-suite
+          <div class="code-block"><pre><code>git clone https://github.com/EzequielLech/mcpguard-suite
 cd mcpguard-suite/suite
-python -m mcpguard doctor</code></pre>
+python -m mcpguard doctor</code></pre><button class="copy" type="button" data-copy="git clone https://github.com/EzequielLech/mcpguard-suite&#10;cd mcpguard-suite/suite&#10;python -m mcpguard doctor">Copy</button></div>
         </div>
         <div>
           <h3 data-i18n="install.first">First run</h3>
-<pre><code>mcpguard sync init
+          <div class="code-block"><pre><code>mcpguard sync init
 mcpguard sync --dry-run
 mcpguard oauth scan
-mcpguard quota snippet</code></pre>
-          <p class="fine" data-i18n="install.win">Windows: use PowerShell or WSL. No Node, no Docker, no account required.</p>
+mcpguard quota snippet</code></pre><button class="copy" type="button" data-copy="mcpguard sync init&#10;mcpguard sync --dry-run&#10;mcpguard oauth scan&#10;mcpguard quota snippet">Copy</button></div>
+          <p class="fine" data-i18n="install.win">Windows: PowerShell or WSL. The MCP server runs as <code>mcpguard-mcp</code> over stdio.</p>
         </div>
       </div>
     </div>
   </section>
 
   <section class="section alt" id="buy">
-    <div class="wrap">
+    <div class="wrap narrow">
       <h2 data-i18n="buy.title">Buy and activate without a server</h2>
       <ol class="steps">
-        <li data-i18n="buy.s1">Buy Pro ($19 USD/USDT) or the Audit/Fix Express ($150) via the checkout link.</li>
+        <li data-i18n="buy.s1">Buy Pro ($19) or the Audit/Fix Express ($150) using the button above.</li>
         <li data-i18n="buy.s2">Receive your <code>MCPG1.…</code> license key (email or direct link).</li>
         <li data-i18n="buy.s3">Activate offline: <code>mcpguard license info</code>, or set <code>MCPG_LICENSE</code>.</li>
-        <li data-i18n="buy.s4">Use Pro features. Renewal is only needed if you bought an expiring license.</li>
+        <li data-i18n="buy.s4">Use Pro features. Renewal only applies if your license expires.</li>
       </ol>
       <div class="buy-row">
-        <a class="btn primary" href="#" data-email-to="buyer@example.com" data-i18n="buy.buy">Buy Pro — $19 USDT/USD</a>
-        <a class="btn ghost" href="#" data-i18n="buy.audit">Audit/Fix Express — $150</a>
+        <a class="btn primary" href="#buy" data-buy="pro" data-i18n="buy.buy">Get Pro — $19 USDT/USD</a>
+        <a class="btn ghost" href="#buy" data-buy="audit" data-i18n="buy.audit">Audit/Fix Express — $150</a>
       </div>
-      <p class="fine center" data-i18n="buy.polar">Card payments: Polar.sh (Merchant of Record, $0 fixed platform fee). Crypto: non-custodial USDT invoice to the merchant wallet.</p>
+      <p class="fine center" data-i18n="buy.polar">Card payments: Polar.sh (Merchant of Record). Crypto: non-custodial USDT invoice.</p>
     </div>
   </section>
 
   <section class="section" id="faq">
     <div class="wrap narrow">
-      <h2 data-i18n="faq.title">FAQ</h2>
-      <details><summary data-i18n="faq.q1">Does it send my configs anywhere?</summary><p data-i18n="faq.a1">No. The free core is stdlib-only and local. Pro license verification is offline: the public key is compiled in.</p></details>
-      <details><summary data-i18n="faq.q2">Is this really Ed25519?</summary><p data-i18n="faq.a2">Yes. Licenses are signed and verified with Ed25519 (RFC 8032) using a vendored, audited pure-Python implementation; test vectors match OpenSSL output.</p></details>
-      <details><summary data-i18n="faq.q3">What happens to my license if I lose my machine?</summary><p data-i18n="faq.a3">The license is a file, not a lock. Keep it (or the email it arrived in) and re-activate on any machine.</p></details>
-      <details><summary data-i18n="faq.q4">Do I need a credit card to pay in USDT?</summary><p data-i18n="faq.a4">No. USDT is a non-custodial invoice you pay directly to the merchant wallet. Card payments go through Polar.sh as Merchant of Record.</p></details>
+      <h2 data-i18n="faq.title">Short answers</h2>
+      <details>
+        <summary data-i18n="faq.q1">Does it send my tokens or configs to the cloud?</summary>
+        <p data-i18n="faq.a1">No. The free core is stdlib-only and local. Pro license verification is offline: the public key is compiled in, and there is no telemetry.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">Does it work on Windows and WSL?</summary>
+        <p data-i18n="faq.a2">Yes. Windows PowerShell and Linux/WSL are supported; the CLI and the stdio MCP server need only Python 3.10+.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">Is this a subscription?</summary>
+        <p data-i18n="faq.a3">No. Pro is a one-time license, verified offline with Ed25519. Renewal applies only if you intentionally bought an expiring license.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">How do I pay with USDT or a card?</summary>
+        <p data-i18n="faq.a4">USDT is a non-custodial invoice you pay to the merchant wallet. Card payments go through Polar.sh as Merchant of Record. Both are one-time links from the checkout config.</p>
+      </details>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
+  <div class="wrap foot-inner">
     <p>mcpguard-suite — open-core. Free tools: MIT. Pro license: offline Ed25519.</p>
     <p class="fine">© 2026 Ezequiel Lech. No spam, no cold outreach, no paid tracking.</p>
   </div>
