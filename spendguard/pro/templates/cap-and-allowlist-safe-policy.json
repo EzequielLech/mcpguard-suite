@@ -1,0 +1,13 @@
+{
+  "daily_cap_usd": 810,
+  "per_call_cap_usd": 90.0,
+  "per_tool_caps_usd": {
+    "api_call": 90.0
+  },
+  "allowed_destinations": [],
+  "blocked_destinations": [],
+  "allowed_chains": [
+    "ethereum"
+  ],
+  "loop_guard": null
+}

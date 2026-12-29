@@ -1,0 +1,7 @@
+.git
+archive/
+billing/keys/
+workspace/
+**/__pycache__
+**/*.pyc
+.pytest_cache
