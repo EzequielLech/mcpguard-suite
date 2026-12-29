@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prevent AI agent infinite-loop spend | SpendGuard</title>
+  <meta name="description" content="How to detect and stop AI agent infinite-loop spend with deterministic loop, cap and destination rules. A practical 5-minute check plus a $150 48h audit.">
+  <link rel="canonical" href="https://web-seven-kappa-68.vercel.app/docs/prevent-ai-agent-infinite-loop-spend.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="mark">SG</span> SpendGuard</a>
+  <nav><a href="../index.html#try">Analyzer</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#view-remediate">Audit</a></nav>
+</header>
+
+<main>
+  <article>
+    <h1>Prevent AI agent infinite-loop spend</h1>
+    <p class="meta">Target: <code>prevent AI agent infinite loop spend</code> · ~6 minutes · Updated 2026-12-29 · Source: <a href="prevent-ai-agent-infinite-loop-spend.md">Markdown</a></p>
+
+    <p>An agent loop is cheap to start and expensive to finish. The first repeated call looks like normal retries. By the third or fourth call, the model has burned the same context, the same arguments, and often the same real money. SpendGuard detects the pattern deterministically and gives you a policy diff instead of a vibe.</p>
+
+    <h2>Why loops cost real money</h2>
+    <p>A loop is usually the same tool call repeated with the same or near-same arguments inside a short window. If the tool executes, every repeat is a charge. The cost is not just the last call:</p>
+    <ul>
+      <li>8 calls × $0.40 = $3.20 observed.</li>
+      <li>If the pattern continues 20 times at the same average, the projected exposure is $8.00 for the loop alone.</li>
+      <li>A 6-call API burst at $180 each is $1,080 before the daily cap even matters.</li>
+      <li>A single $200 transfer to a non-allowlisted address is critical regardless of how small the rest of the run is.</li>
+    </ul>
+    <p>The dashboard’s <code>loop_infinite.json</code> sample shows the first case: 8 identical $0.40 transfers. The engine marks the repeats after the third as <code>BLOCKED</code> with reason <code>loop</code>, and the exposure includes a 20× projection of the loop average. The observed total is $3.20; the reported exposure is $10.40 because it adds the blocked events and the loop projection. That number is a risk estimate, not a bank statement.</p>
+
+    <h2>How SpendGuard decides</h2>
+    <p>The engine is deterministic and stdlib-only. It applies:</p>
+    <ol>
+      <li><strong>Loop rule:</strong> 3 or more events with the same <code>tool</code> + <code>args_hash</code> inside 60 seconds. The optional <code>burncap</code> detector is used when importable; the stricter result wins, so the output does not depend on whether that package is installed.</li>
+      <li><strong>Per-call cap:</strong> one event above the configured <code>per_call_cap_usd</code>.</li>
+      <li><strong>Per-tool cap:</strong> one event above the configured per-tool cap.</li>
+      <li><strong>Daily cap:</strong> cumulative spend above the configured daily cap; at 90% of the cap it is a <code>WARN</code> (<code>daily_cap_near</code>), above the cap it is <code>BLOCKED</code> (<code>daily_cap</code>).</li>
+      <li><strong>Destination/chain allowlist:</strong> a transfer to a non-allowlisted address or chain is <code>BLOCKED</code> (<code>destination_not_allowed</code> / <code>chain_not_allowed</code>).</li>
+      <li><strong>Policy diff:</strong> a recommended safe policy with caps, blocked destinations, and a <code>loop_guard</code> rule when loops were seen.</li>
+    </ol>
+    <p>The result is JSON or Markdown. The browser runs the same rules locally; the Python CLI runs the same engine. The 15 tests include Python/Node parity on the three fixtures.</p>
+
+    <h2>Run the 5-minute check</h2>
+    <p>Open the <a href="../index.html">SpendGuard dashboard</a> and click <strong>Try the 8-transfer loop</strong>. You should see exposure around <strong>$10.40</strong>, risk <strong>high</strong>, <strong>1</strong> loop, 6 blocked events, and a policy diff that adds a <code>loop_guard</code> rule and a per-tool cap.</p>
+    <p>Then load <code>risky_cap.json</code>: six $180 API calls. The sixth crosses the $1,000 daily cap and is <code>BLOCKED</code>; the first five are <code>WARN</code> because cumulative spend reaches 90% of the cap. Then load <code>invalid_destination.json</code>: a $200 transfer to <code>0xbbbb...</code> is <code>BLOCKED</code> while the two $20 transfers to the allowlisted address pass.</p>
+    <p>You can also paste your own JSON:</p>
+    <pre><code>{
+  "config": {
+    "daily_cap_usd": 50,
+    "per_call_cap_usd": 10,
+    "allowed_destinations": ["0x1111111111111111111111111111111111111111"],
+    "allowed_chains": ["ethereum"]
+  },
+  "events": [
+    {"ts": "2026-12-28T10:00:00Z", "tool": "transfer", "chain": "ethereum",
+     "to": "0x1111111111111111111111111111111111111111",
+     "amount_usd": 0.4, "args_hash": "0xaaaa"},
+    {"ts": "2026-12-28T10:00:05Z", "tool": "transfer", "chain": "ethereum",
+     "to": "0x1111111111111111111111111111111111111111",
+     "amount_usd": 0.4, "args_hash": "0xaaaa"},
+    {"ts": "2026-12-28T10:00:10Z", "tool": "transfer", "chain": "ethereum",
+     "to": "0x1111111111111111111111111111111111111111",
+     "amount_usd": 0.4, "args_hash": "0xaaaa"}
+  ]
+}</code></pre>
+    <p>The third event is the loop trigger. From the CLI:</p>
+    <pre><code>python cli.py analyze fixtures/loop_infinite.json --format markdown</code></pre>
+
+    <h2>Fix the loop, then fix the policy</h2>
+    <p>A detector is not a complete control. Do all four:</p>
+    <ol>
+      <li><strong>Bound the loop at the source.</strong> Set a maximum iteration/step count, a wall-clock timeout, and an idempotency key for side effects. If the agent retries, it should retry with a new decision, not replay the same tool call.</li>
+      <li><strong>Add a loop guard.</strong> The engine recommends <code>loop_guard: {window_sec: 60, repeats: 2}</code> when a loop is found; the detector itself uses 3 repeats. Use the stricter value in your runtime if your framework supports it.</li>
+      <li><strong>Cap the blast radius.</strong> Set per-call, per-tool, and daily caps. A per-call cap alone does not stop 100 small calls; a daily cap alone does not stop one large call. Use both.</li>
+      <li><strong>Allowlist destinations and chains.</strong> For payments, allow only addresses and chains the agent is supposed to use. Add the observed bad addresses to <code>blocked_destinations</code> and keep the allowlist explicit.</li>
+    </ol>
+    <p>The dashboard’s <strong>Safe Policy</strong> and <strong>Copy CLI Command</strong> buttons give you the exact JSON/command to start from. The safe policy is a recommendation, not a substitute for your framework’s runtime guards.</p>
+
+    <h2>Checklist before an agent touches money</h2>
+    <ul>
+      <li>Maximum steps/iterations and a hard timeout.</li>
+      <li>Idempotency keys for retries; no replay of the same side effect.</li>
+      <li>Per-call, per-tool, and daily caps in USD; review them after the first real run.</li>
+      <li>Explicit destination/chain allowlist; no wildcard for payments.</li>
+      <li>A kill switch that a human or a separate process can trigger.</li>
+      <li>Alerts on <code>WARN</code> (near-cap) and <code>BLOCKED</code> (loop/cap/destination), not just on final reports.</li>
+      <li>Logs with <code>args_hash</code>, tool, chain, destination, amount, and timestamp; redact keys/tokens.</li>
+      <li>A human approval step above a threshold you can tolerate losing.</li>
+      <li>A test that reproduces the loop before you enable autonomous spending.</li>
+    </ul>
+
+    <div class="note"><strong>What this guide does not claim:</strong> SpendGuard does not sign transactions, move funds, or replace your wallet approvals. It does not guarantee profitability or predict future spend. It only analyzes the JSON/config you provide. If your agent executes payments outside the logged path, the analyzer cannot see them; instrument the execution path first.</div>
+
+    <h2>Try it or get it reviewed</h2>
+    <div class="cta">
+      <a class="primary" href="../index.html">Open the free dashboard</a>
+      <a href="../index.html#view-remediate">Book the $150 audit</a>
+    </div>
+    <p><strong>Pro $49:</strong> offline CLI + engine + source archive, unlimited scans, offline Ed25519 license. The browser dashboard stays free. The <strong>Audit $150</strong> is a done-for-you review: send your repo/URL or config bundle; get a written report with findings, severity, deterministic fixes, and one follow-up within 48h of scope confirmation. Pay is USDT (Solana SPL) to a public address; the checkout panel shows the exact amount, address, refund policy, and the confirmation-issue flow.</p>
+  </article>
+</main>
+
+<footer>SpendGuard 0.1.0 · <a href="../index.html">Dashboard</a> · <a href="usdt-spend-cap-for-web3-ai-agents.html">USDT cap guide</a> · <a href="https://github.com/EzequielLech/mcpguard-suite">Repo</a></footer>
+</body>
+</html>

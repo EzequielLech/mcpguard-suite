@@ -8,6 +8,8 @@ window.SPENDGUARD_LINKS = {
 window.SPENDGUARD_PAYMENT = {
   network: "Solana (SPL)",
   wallet: "JBvGmYoophhPosKRcN4V7DyXgwtdoNJE1oEbbWvxBTCu",
+  solscan: "https://solscan.io/address/JBvGmYoophhPosKRcN4V7DyXgwtdoNJE1oEbbWvxBTCu",
+  supports: "Manual on-chain verification. No automated webhook yet; we reply in the confirmation issue.",
   pro: { usd: 49, label: "SpendGuard Pro Self-Host" },
   audit: { usd: 150, label: "MCP Audit & Fix 48h" },
   issueUrl: "https://github.com/EzequielLech/mcpguard-suite/issues/new",

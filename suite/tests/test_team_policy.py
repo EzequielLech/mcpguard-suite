@@ -13,7 +13,7 @@ import pytest
 from mcpguard.pro import Pro, ProFeatureError
 from mcpguard.team import check_policy, default_policy, load_policy, write_policy
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[1]  # suite/
 
 
 def _write_config(tmp_path: Path, servers: dict, name: str = ".mcp.json") -> Path:

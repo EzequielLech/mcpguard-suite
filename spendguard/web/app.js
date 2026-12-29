@@ -17,6 +17,14 @@
       else a.removeAttribute("aria-current");
     });
     if (name === "remediate" && state.result) renderRemediate();
+    if (name === "connect") {
+      var tryEl = document.getElementById("try");
+      if (tryEl) setTimeout(function () { tryEl.scrollIntoView({behavior: "smooth", block: "start"}); }, 0);
+    }
+    if (name === "remediate") {
+      var remEl = document.getElementById("view-remediate");
+      if (remEl) setTimeout(function () { remEl.scrollIntoView({behavior: "smooth", block: "start"}); }, 0);
+    }
   }
 
   function setStatus(message, isError) {
@@ -204,15 +212,17 @@
   }
 
   function paymentConfig() {
-    var p = window.SPENDGUARD_PAYMENT || {};
-    return {
-      network: p.network || "",
-      wallet: p.wallet || "",
-      issueUrl: p.issueUrl || "https://github.com/EzequielLech/mcpguard-suite/issues/new",
-      pro: p.pro || { usd: 49, label: "SpendGuard Pro Self-Host" },
-      audit: p.audit || { usd: 150, label: "MCP Audit & Fix 48h" }
-    };
-  }
+      var p = window.SPENDGUARD_PAYMENT || {};
+      return {
+        network: p.network || "",
+        wallet: p.wallet || "",
+        issueUrl: p.issueUrl || "https://github.com/EzequielLech/mcpguard-suite/issues/new",
+        solscan: p.solscan || "",
+        supports: p.supports || "",
+        pro: p.pro || { usd: 49, label: "SpendGuard Pro Self-Host" },
+        audit: p.audit || { usd: 150, label: "MCP Audit & Fix 48h" }
+      };
+    }
 
   function detailRow(label, value) {
     var row = document.createElement("div");
@@ -279,10 +289,22 @@
       addrRow.appendChild(valueWrap);
       details.appendChild(addrRow);
 
-      var warn = document.createElement("p");
-      warn.className = "warn";
-      warn.textContent = "Verify the network and the full address before sending. Sending on the wrong network may lose funds.";
-      details.appendChild(warn);
+            if (cfg.solscan) {
+              var scanLink = document.createElement("p");
+              scanLink.className = "solscan";
+              var scanAnchor = document.createElement("a");
+              scanAnchor.href = cfg.solscan;
+              scanAnchor.target = "_blank";
+              scanAnchor.rel = "noopener noreferrer";
+              scanAnchor.textContent = "Verify the address on Solscan";
+              scanLink.appendChild(scanAnchor);
+              details.appendChild(scanLink);
+            }
+
+            var warn = document.createElement("p");
+            warn.className = "warn";
+            warn.textContent = "This is a Solana address for SPL USDT. Do not send on Ethereum/TRC20. Verify the network and the full address before sending; wrong network may lose funds.";
+            details.appendChild(warn);
     } else {
       details.appendChild(detailRow("Network", "not configured"));
       var note = document.createElement("p");
@@ -295,7 +317,37 @@
     after.textContent = "After sending: open the confirmation issue, include your tx hash and sender wallet, and we will verify it before issuing the Ed25519 license (Pro) or confirming the 48h audit slot.";
     body.appendChild(after);
 
-    document.getElementById("copy-address").hidden = !cfg.wallet;
+        var delivery = document.getElementById("delivery");
+        delivery.textContent = "";
+        var deliveryTitle = document.createElement("h4");
+        deliveryTitle.textContent = "What happens next";
+        delivery.appendChild(deliveryTitle);
+        var steps = document.createElement("ol");
+        [
+          "Copy the address and send exactly $" + amount + " USDT on " + (cfg.network || "the configured network") + ".",
+          "Open “Open confirmation issue” and include your tx hash and sender wallet.",
+          "We verify the transaction on Solana and reply in the issue with the license (Pro) or the audit slot (Audit).",
+          "If anything does not arrive or verify, use the refund policy below."
+        ].forEach(function (text) {
+          var li = document.createElement("li");
+          li.textContent = text;
+          steps.appendChild(li);
+        });
+        delivery.appendChild(steps);
+
+        var refund = document.createElement("p");
+        refund.className = "refund";
+        refund.textContent = "Refund policy: Pro — full refund within 7 days if the archive/license does not arrive or does not verify. Audit — full refund if we do not deliver the agreed report within 48h of scope confirmation. Scope is confirmed in writing before payment.";
+        delivery.appendChild(refund);
+
+        if (cfg.supports) {
+          var support = document.createElement("p");
+          support.className = "support";
+          support.textContent = cfg.supports;
+          delivery.appendChild(support);
+        }
+
+        document.getElementById("copy-address").hidden = !cfg.wallet;
     document.getElementById("copy-address").addEventListener("click", function () {
       if (!cfg.wallet) return;
       copyText(cfg.wallet).then(function (ok) {
@@ -312,7 +364,8 @@
         "Wallet: " + (cfg.wallet || "to be provided in the invoice"),
         "Tx hash:",
         "Sender wallet:",
-        "Notes:",
+                "Scope / notes (for the audit: repo/URL or config bundle, agent framework, chains, key workflows):",
+                "Notes:",
         "",
         "I have sent or am about to send the payment. Please verify the transaction and issue the Ed25519 license (Pro) or confirm the 48h audit slot."
       ].join("\n");
@@ -320,7 +373,7 @@
     });
 
     document.getElementById("copy-invoice").onclick = function () {
-      var text = "Product: " + name + " ($" + amount + " USDT)\nNetwork: " + (cfg.network || "") + "\nHolder label: \nNotes: \n\nPlease send the invoice/checkout link with the exact address and network.";
+      var text = "Product: " + name + " ($" + amount + " USDT)\nNetwork: " + (cfg.network || "") + "\nBuyer label: \nNotes: \n\nPlease send the invoice/receipt with the exact address and network, and confirm the refund policy and delivery timing.";
       copyText(text).then(function (ok) {
         document.getElementById("checkout-status").textContent = ok ? "Invoice request copied." : "Copy failed; select the text manually.";
       });
@@ -330,7 +383,10 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll("[data-view]").forEach(function (link) {
+      var initial = (location.hash || "").match(/^#view-(connect|spend|remediate)$/);
+      if (initial && initial[1] !== "connect") showView(initial[1]);
+
+      document.querySelectorAll("[data-view]").forEach(function (link) {
       link.addEventListener("click", function (event) {
         event.preventDefault();
         showView(link.getAttribute("data-view"));
@@ -366,14 +422,27 @@
     });
 
     document.querySelectorAll("[data-buy]").forEach(function (button) {
-      button.addEventListener("click", function () { openCheckout(button.getAttribute("data-buy")); });
-    });
+          button.addEventListener("click", function () {
+            var which = button.getAttribute("data-buy");
+            showView("remediate");
+            openCheckout(which);
+            requestAnimationFrame(function () {
+              document.getElementById("checkout").scrollIntoView({behavior: "smooth", block: "start"});
+            });
+          });
+        });
+
+        document.querySelectorAll("[data-demo]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            loadScenario(button.getAttribute("data-demo"));
+          });
+        });
 
     document.getElementById("close-checkout").addEventListener("click", function () {
       document.getElementById("checkout").hidden = true;
     });
 
-    var first = document.querySelector(".scenario");
-    if (first) loadScenario(first.getAttribute("data-scenario"));
+    var goRemediate = document.getElementById("go-remediate");
+    if (goRemediate) goRemediate.addEventListener("click", function () { showView("remediate"); });
   });
 })();

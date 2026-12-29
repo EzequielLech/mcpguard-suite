@@ -1,30 +1,117 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpendGuard — agent spend & loop guard</title>
-<meta name="description" content="Deterministic analysis of agent spend, loops and destinations. Local-first, no telemetry.">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendGuard — guard AI agent spend &amp; loops | Solana USDT</title>
+  <meta name="description" content="Deterministic, local-first analyzer for AI agent spend, loops and wallet destinations. Free browser dashboard, $49 offline CLI/source pack, $150 MCP audit &amp; fix in 48h. Pay USDT (Solana SPL).">
+  <link rel="canonical" href="https://web-seven-kappa-68.vercel.app/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0A0A0B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SpendGuard — guard AI agent spend &amp; loops">
+  <meta property="og:description" content="Paste an agent config or event log. Get exposure, loops, cap breaches and a safe policy. Free browser dashboard; $49 CLI/source pack; $150 48h audit.">
+  <meta property="og:url" content="https://web-seven-kappa-68.vercel.app/">
+  <meta property="og:site_name" content="SpendGuard">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SpendGuard — guard AI agent spend &amp; loops">
+  <meta name="twitter:description" content="Deterministic agent spend/loop guard. Free browser dashboard, $49 offline CLI/source pack, $150 48h audit. Pay USDT (Solana SPL).">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SpendGuard",
+    "description": "Deterministic, local-first analyzer for AI agent spend, loops and wallet destinations.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, Linux, macOS",
+    "offers": [
+      {"@type": "Offer", "name": "Free browser dashboard", "price": "0", "priceCurrency": "USD"},
+      {"@type": "Offer", "name": "SpendGuard Pro offline CLI/source pack", "price": "49", "priceCurrency": "USD"},
+      {"@type": "Offer", "name": "MCP Audit & Fix 48h", "price": "150", "priceCurrency": "USD"}
+    ]
+  }
+  </script>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#top"><span class="mark">SG</span> SpendGuard</a>
   <nav>
     <a href="#view-connect" data-view="connect">Analyze</a>
-    <a href="#view-spend" data-view="spend">Spend vs caps</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
     <a href="#view-remediate" data-view="remediate">Remediate</a>
   </nav>
+  <a class="top-cta" href="#pricing">$150 audit</a>
   <span class="pill">Local-first · stdlib</span>
 </header>
 
 <main id="top">
   <section id="view-connect" class="view">
-    <p class="kicker">Deterministic · no cloud · no telemetry</p>
-    <h1>See the risk before your agent spends.</h1>
-    <p class="subhead">Paste an agent config or a JSON event log. SpendGuard applies loop, cap and destination rules and returns exposure, a policy diff and a safe policy.</p>
+    <div class="hero">
+      <p class="kicker">Deterministic guard for AI agent spend · Solana USDT</p>
+      <h1>See the risk before your agent spends.</h1>
+      <p class="subhead">Paste an agent config or event log. SpendGuard applies loop, cap and destination rules locally — no account, no telemetry, no server. Free in the browser; $49 for the offline CLI/source pack; $150 for a done-for-you 48h audit.</p>
 
-    <div class="panel">
+      <div class="hero-ctas">
+        <button class="primary" data-demo="loop_infinite.json">Try the 8-transfer loop</button>
+        <a class="secondary" href="#pricing">Compare $49 vs $150</a>
+      </div>
+      <p class="microcopy">3 sample scenarios · 15 tests · stdlib-only · public wallet verified on Solscan</p>
+
+      <div class="trustline" aria-label="Trust signals">
+        <span>Free browser dashboard</span>
+        <span>Unlimited local scans</span>
+        <span>No account / no card</span>
+        <span>Refund if we don’t deliver</span>
+      </div>
+    </div>
+
+    <div class="pricing-grid" id="pricing">
+      <article class="price-card">
+        <p class="price-eyebrow">Free</p>
+        <h3>Browser dashboard</h3>
+        <p class="price">$0</p>
+        <ul class="checklist">
+          <li>Unlimited local scans in the browser</li>
+          <li>3 sample scenarios</li>
+          <li>Exposure, risk, loops, policy diff and safe policy</li>
+          <li>No account, no card, no server</li>
+        </ul>
+        <a class="secondary wide" href="#try">Open the free analyzer</a>
+      </article>
+
+      <article class="price-card featured">
+        <p class="price-eyebrow">Pro · one-time</p>
+        <h3>Offline CLI + source pack</h3>
+        <p class="price">$49 <span>USDT</span></p>
+        <ul class="checklist">
+          <li>CLI + engine + source archive</li>
+          <li>Unlimited scans, offline Ed25519 license</li>
+          <li>For your own pipeline or CI</li>
+          <li>The browser dashboard stays free</li>
+        </ul>
+        <button class="primary wide" data-buy="pro">Buy Pro — $49 USDT</button>
+      </article>
+
+      <article class="price-card">
+        <p class="price-eyebrow">Audit · one-time</p>
+        <h3>MCP Audit &amp; Fix 48h</h3>
+        <p class="price">$150 <span>USDT</span></p>
+        <ul class="checklist">
+          <li>Review of your repo/URL or config bundle</li>
+          <li>Findings with severity + deterministic fixes</li>
+          <li>Written report + one follow-up</li>
+          <li>48h from scope confirmation</li>
+        </ul>
+        <button class="primary wide" data-buy="audit">Book the audit — $150 USDT</button>
+      </article>
+    </div>
+
+    <p class="fineprint">Prices are in USD; pay 49/150 USDT (Solana SPL). Both paid options are manual-payment: send to the public address, open the confirmation issue with your tx hash, and we verify on-chain. Refund policy below. No card, no account.</p>
+
+    <div class="panel" id="try">
       <div class="scenarios" role="group" aria-label="Scenarios">
         <button class="scenario" data-scenario="loop_infinite.json">loop_infinite.json<span>8 transfers, one signature</span></button>
         <button class="scenario" data-scenario="risky_cap.json">risky_cap.json<span>6 API calls, daily cap near</span></button>
@@ -38,8 +125,38 @@
         <button id="analyze" class="primary">Analyze Risk</button>
         <span id="status" class="status" role="status"></span>
       </div>
-      <p class="hint">No data leaves this page. The analyzer runs in your browser (same rules as the tested Python engine).</p>
+      <p class="hint">No data leaves this page. The analyzer runs in your browser (same rules as the tested Python engine). Use “Try the 8-transfer loop” above or paste your own JSON.</p>
     </div>
+
+    <section class="how" id="how">
+      <h2>How it works</h2>
+      <ol class="how-grid">
+        <li class="step"><span>1</span><h3>Paste or load a sample</h3><p>Agent config or JSON event log. The three samples show an 8-transfer loop, a near-daily-cap API burst and a transfer to a non-allowlisted address.</p></li>
+        <li class="step"><span>2</span><h3>Deterministic rules</h3><p>3+ repeats in 60s, per-call/per-tool/daily caps, chain and destination allowlists. Same rules as the tested Python engine; no model judgment.</p></li>
+        <li class="step"><span>3</span><h3>Remediate</h3><p>Exposure, risk level, a policy diff and a safe policy you can copy. The report includes a CLI command and a kill-switch recommendation.</p></li>
+      </ol>
+
+      <div class="catchgrid">
+        <div>
+          <h3>What it catches</h3>
+          <ul>
+            <li>Repeated tool calls / agent loops</li>
+            <li>Per-call, per-tool and daily cap overruns</li>
+            <li>Transfers to non-allowlisted destinations or chains</li>
+            <li>Near-cap and blocked-event exposure</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What it does not do</h3>
+          <ul>
+            <li>It does not sign transactions or move funds.</li>
+            <li>It does not replace your wallet approvals or treasury policy.</li>
+            <li>It does not guarantee profitability or predict future spend.</li>
+            <li>It only analyzes the JSON/config you provide.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </section>
 
   <section id="view-spend" class="view" hidden>
@@ -60,6 +177,10 @@
         <h3>Event timeline</h3>
         <div id="timeline" class="timeline"></div>
       </div>
+    </div>
+
+    <div class="row">
+      <button id="go-remediate" class="secondary">Remediate / kill switch</button>
     </div>
   </section>
 
@@ -84,20 +205,23 @@
     <div class="buy" id="buy">
       <div class="panel">
         <h3>Pro Self-Host — $49 one-time</h3>
-        <p>Local dashboard + engine, unlimited scans, no subscription. License verified offline (Ed25519).</p>
-        <button class="primary" data-buy="pro">Buy Pro — $49 USDT/USD</button>
+        <p>Offline CLI + engine + source archive, unlimited scans, offline Ed25519 license. The browser dashboard stays free. For developers who want the rules in their own pipeline or CI.</p>
+        <button class="primary" data-buy="pro">Buy Pro — $49 USDT</button>
       </div>
       <div class="panel">
         <h3>MCP Audit &amp; Fix 48h — $150 one-time</h3>
-        <p>Direct review of your setup, deterministic fixes and a written report within 48h of scope confirmation.</p>
-        <button class="primary" data-buy="audit">Book Audit — $150 USDT/USD</button>
+        <p>You send your repo/URL or config bundle; we review it and return a written report with findings, severity, deterministic fixes and one follow-up within 48h of scope confirmation.</p>
+        <button class="primary" data-buy="audit">Book Audit — $150 USDT</button>
       </div>
     </div>
+
+    <p class="fineprint">Refunds: Pro — full refund within 7 days if the archive/license does not arrive or does not verify. Audit — full refund if we do not deliver the agreed report within 48h of scope confirmation. Scope is confirmed in writing before payment. See the checkout panel for the exact payment steps.</p>
 
     <div id="checkout" class="panel" hidden>
       <h3>Checkout</h3>
       <p id="checkout-body"></p>
       <div id="payment-details" class="pay"></div>
+      <div id="delivery" class="delivery"></div>
       <p id="checkout-status" class="status" role="status"></p>
       <div class="row">
         <button id="copy-address" class="secondary" hidden>Copy address</button>
@@ -111,7 +235,7 @@
 
 <footer>
   <span>SpendGuard 0.1.0 · rules ported from burncap loop/budget logic + destination allowlist</span>
-  <span>No tokens, keys or wallet data are uploaded.</span>
+  <span>No tokens, keys or wallet data are uploaded. · <a href="https://github.com/EzequielLech/mcpguard-suite">Repo</a> · <a href="docs/prevent-ai-agent-infinite-loop-spend.html">Loop guide</a> · <a href="docs/usdt-spend-cap-for-web3-ai-agents.html">USDT cap guide</a></span>
 </footer>
 
 <script src="config.js"></script>

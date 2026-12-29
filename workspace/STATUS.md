@@ -218,3 +218,31 @@ mcpguard doctor                               # 4/4 ok (en un proyecto con AGENT
    `landing/app.js` → `MCPGUARD_LINKS.pro`.
 2. `cd suite && python -m build && twine check dist/*` y subir con token PyPI.
 3. Con un pago real: `billing/issue_license.py --features ... --holder ...` y entregar la clave.
+
+## 2026-12-29 — SpendGuard: auditoría de conversión/canales y fixes (parte 8)
+- Auditoría escrita: `workspace/SALES_CHANNEL_AUDIT.md` (diagnóstico brutal, 5 segundos,
+  fixtures, pago manual, arimética, canales, límites, 4 links para pegar hoy).
+- Dashboard: hero + pricing arriba (Free/Pro/Audit), sin auto-análisis al cargar,
+  CTA demo, "How it works", what it catches / does not do, refund/delivery en checkout,
+  link Solscan, aviso Solana-only, SEO (OG/Twitter/JSON-LD/favicon/robots/sitemap),
+  guías `.md` + `.html` en `spendguard/web/docs/`, y 15 tests pasando.
+- Checkout Pro/Audit: monto/producto/red/dirección, Solscan, 4 pasos, refund, issue
+  prefilled con scope/notes. Pro $49 y Audit $150 verificados en producción.
+- Tests: spendguard 15 passed; suite 42 passed; upstream 44+23+70+45=182; total
+  224/224 + 15/15. Se corrigieron dos tests de path (`parents[2]`→`parents[1]` en
+  `test_mcp_server.py` y `test_team_policy.py`) que rompían los subprocess.
+- Deploy Vercel Free: producción `https://web-seven-kappa-68.vercel.app`; 200 en
+  `/`, assets, `/docs/*.html`, `/robots.txt`, `/sitemap.xml`, `/favicon.svg`;
+  móvil 390 sin overflow; demo live $10.40/high/1; checkout live con Solscan/refund/steps.
+- Perfil GitHub `EzequielLech/EzequielLech`: README actualizado (SpendGuard primero,
+  Audit $150, 224/224 + 15/15) vía API, commit `bff4692`.
+- Topics de `mcpguard-suite`: `ai-agent-security`, `spend-limit`, `loop-guard`,
+  `solana`, `usdt`, `mcp-server` (verificado).
+- `workspace/DIRECTORY_SUBMISSIONS.md`: ficha exacta de SpendGuard, matriz de
+  elegibilidad y 4 links para pegar hoy. Corrección clave: SpendGuard NO es servidor
+  MCP; Glama/Smithery/mcp.so server listings son para el suite. mcp.so $69/$99;
+  Smithery sin self-publish (shutdown 2026-10-31); awesome-ai-agent-tools mejor fit;
+  awesome-ai-agents alta barra.
+- No hecho: ninguna list/PR (requiere cuenta del usuario, una envío a la vez), pago
+  on-chain real, subida a PyPI, analytics. Próximo manual: entregar el Pro real
+  (archive/licencia) o repositionar los $49, template de alcance de audit, y medir.

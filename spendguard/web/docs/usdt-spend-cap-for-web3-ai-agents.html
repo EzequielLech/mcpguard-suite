@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USDT spend cap for web3 AI agents | SpendGuard</title>
+  <meta name="description" content="How to set USDT spend caps for AI agents: per-call, per-tool, daily/run, destination and chain allowlists. Solana SPL vs ERC-20/TRC-20, with examples and a $150 audit.">
+  <link rel="canonical" href="https://web-seven-kappa-68.vercel.app/docs/usdt-spend-cap-for-web3-ai-agents.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="mark">SG</span> SpendGuard</a>
+  <nav><a href="../index.html#try">Analyzer</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#view-remediate">Audit</a></nav>
+</header>
+
+<main>
+  <article>
+    <h1>USDT spend cap for web3 AI agents</h1>
+    <p class="meta">Target: <code>USDT spend cap AI agent</code>, <code>Solana USDT agent limit</code> · ~7 minutes · Updated 2026-12-29 · Source: <a href="usdt-spend-cap-for-web3-ai-agents.md">Markdown</a></p>
+
+    <p>A USDT cap is not one number. It is a set of limits that answer four questions: how much can one call spend, how much can one tool spend, how much can the agent spend today, and where can the money go. If you only set a daily cap, a single large call or a loop of small calls can still breach your tolerance.</p>
+
+    <h2>Why USDT is different</h2>
+    <p>USDT is a stablecoin, but the transfer is still on-chain and irreversible. A wrong address, a wrong network, or a repeated call is not a refundable UI action. The agent may also see prices in USD while the wallet holds a token with its own decimals and mint; a USD budget is a policy, not an automatic on-chain invariant.</p>
+    <ul>
+      <li><strong>Network matters more than the ticker.</strong> A Solana SPL USDT address, an Ethereum ERC-20 address, and a Tron TRC-20 address are different rails. Sending on the wrong network can lose the funds. SpendGuard’s checkout is Solana (SPL) USDT; the analyzer is chain-agnostic and reads the <code>chain</code> and <code>to</code> fields you provide.</li>
+      <li><strong>USD amounts need a source.</strong> The engine uses <code>amount_usd</code> from the event. If your logger estimates USD differently from the treasury/swap venue, the cap is only as good as that estimate.</li>
+      <li><strong>Caps block, they do not recover.</strong> A blocked transaction should stop before execution if the enforcement is in the execution path. If the agent already sent, the analyzer can only document the exposure; on-chain transfers are final.</li>
+      <li><strong>Small repeats are the dangerous pattern.</strong> A $2 cap and 100 calls is $200; a daily cap may catch it later, after the money left. Use per-tool/per-call caps plus velocity/loop rules.</li>
+    </ul>
+
+    <h2>Cap structure</h2>
+    <table>
+      <thead><tr><th>Limit</th><th>Purpose</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Per-call</td><td>Stop one oversized action</td><td>$25</td></tr>
+        <tr><td>Per-tool</td><td>Stop one tool from dominating</td><td>$100/day for <code>transfer</code></td></tr>
+        <tr><td>Daily/run</td><td>Stop a runaway run</td><td>$500/day, $250/run</td></tr>
+        <tr><td>Destination allowlist</td><td>Stop payments to unknown addresses</td><td>Only treasury/verified addresses</td></tr>
+        <tr><td>Chain allowlist</td><td>Stop cross-network mistakes</td><td><code>solana</code> only, or explicit list</td></tr>
+        <tr><td>Loop/velocity</td><td>Stop repeated calls</td><td>3 repeats/60s, or 2 in the safe policy</td></tr>
+        <tr><td>Human approval</td><td>Stop above a threshold</td><td>&gt; $250 requires approval</td></tr>
+      </tbody>
+    </table>
+    <p>The exact values depend on your runway, the cost of a mistake, and the agent’s job. Start with a per-call cap below the largest loss you can tolerate without escalation, a daily cap at a fraction of daily treasury flow, and a per-tool cap for the tool that most often loops. Then tighten after the first real run using the policy diff.</p>
+    <p>Example input:</p>
+    <pre><code>{
+  "config": {
+    "daily_cap_usd": 500,
+    "per_call_cap_usd": 25,
+    "per_tool_caps_usd": {"transfer": 100, "api_call": 80},
+    "allowed_destinations": ["TYourTreasuryAddressLikeThis"],
+    "allowed_chains": ["solana"]
+  },
+  "events": [
+    {"ts": "2026-12-28T12:00:00Z", "tool": "transfer", "chain": "solana",
+     "to": "TYourTreasuryAddressLikeThis", "amount_usd": 20, "args_hash": "0xabc"},
+    {"ts": "2026-12-28T12:01:00Z", "tool": "transfer", "chain": "solana",
+     "to": "TYourTreasuryAddressLikeThis", "amount_usd": 20, "args_hash": "0xabc"},
+    {"ts": "2026-12-28T12:02:00Z", "tool": "transfer", "chain": "solana",
+     "to": "TUnknownAddressLikeThis", "amount_usd": 200, "args_hash": "0xdef"}
+  ]
+}</code></pre>
+    <p>The third event should be <code>BLOCKED</code> for <code>destination_not_allowed</code>; the repeated first two may also be flagged by the loop rule if they share the same <code>args_hash</code> inside the window. The dashboard’s <code>invalid_destination.json</code> is the Ethereum version of this pattern.</p>
+    <p>Run it:</p>
+    <pre><code>python cli.py analyze fixtures/invalid_destination.json --format markdown</code></pre>
+    <p>Or paste the JSON into the <a href="../index.html">free dashboard</a>. The output gives exposure, risk, per-event status, the policy diff, and a safe policy you can copy.</p>
+
+    <h2>Solana/USDT operational notes</h2>
+    <ul>
+      <li><strong>Use a treasury-separated wallet.</strong> The agent’s hot wallet should hold only what the current run can spend. A cap on paper does not help if the wallet contains the whole treasury.</li>
+      <li><strong>Verify the mint and decimals.</strong> USDT on Solana is a specific token mint; another token can use the same ticker. Check the mint/decimals for the asset you are moving, and log the mint/asset alongside the amount.</li>
+      <li><strong>Check the network before sending.</strong> The checkout says Solana (SPL). If your buyer’s wallet is on Ethereum or Tron, the address/network will not match. Do not bridge or send blindly to “fix” it.</li>
+      <li><strong>Record the tx hash and sender wallet.</strong> The confirmation issue asks for both. That is what makes manual on-chain verification possible.</li>
+      <li><strong>Have a recovery plan.</strong> For a wrong send, contact the exchange/merchant/custicer immediately with the tx hash; there is no generic undo. For a compromised key, move remaining funds and rotate keys; do not wait for a report.</li>
+    </ul>
+
+    <h2>What the analyzer does and does not do</h2>
+    <p>It reads JSON/config and applies rules. It does not call your wallet, sign, broadcast, or reconcile on-chain balances. It does not know the real USD value of a token unless your event includes <code>amount_usd</code> or your logging layer supplies it. It does not replace permit2/allowlists, exchange whitelists, or treasury policy. It is a deterministic guard rail for the data you feed it.</p>
+    <p>For a live agent, the strongest pattern is: the executor enforces the caps before it calls the chain, the logger emits every attempted action, and SpendGuard reviews the log and the config. The dashboard’s <strong>Remediate</strong> view gives you the policy diff and a CLI command; the audit can help you place the controls in your actual setup.</p>
+
+    <div class="note"><strong>Key point:</strong> a cap is a policy, not a wallet. If the agent can move funds around the cap (multiple wallets, bridges, swaps, or off-chain credits), the on-chain cap alone will not contain the blast radius. Instrument the execution path and use a treasury-separated hot wallet.</div>
+
+    <h2>Get the cap reviewed</h2>
+    <div class="cta">
+      <a class="primary" href="../index.html">Open the free dashboard</a>
+      <a href="../index.html#view-remediate">Book the $150 audit</a>
+    </div>
+    <p><strong>Pro $49:</strong> offline CLI + engine + source archive, unlimited scans, offline license. The browser stays free. The <strong>Audit $150</strong> is a done-for-you review: send your repo/URL or config bundle, including the agent framework, chains, wallets/allowlists, and key workflows. You get a written report with findings, severity, deterministic fixes, and one follow-up within 48h of scope confirmation. Pay is USDT (Solana SPL) to a public address. The checkout panel shows the amount, network, address with a Solscan link, the step-by-step confirmation flow, and the refund policy. If you need an invoice/receipt, copy the invoice request and include it in the issue.</p>
+  </article>
+</main>
+
+<footer>SpendGuard 0.1.0 · <a href="../index.html">Dashboard</a> · <a href="prevent-ai-agent-infinite-loop-spend.html">Loop guide</a> · <a href="https://github.com/EzequielLech/mcpguard-suite">Repo</a></footer>
+</body>
+</html>

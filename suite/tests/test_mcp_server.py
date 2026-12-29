@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-REPO_ROOT = Path(__file__).resolve().parents[2]  # suite/
+REPO_ROOT = Path(__file__).resolve().parents[1]  # suite/
 SERVER_CMD = [sys.executable, "-m", "mcpguard", "serve"]
 
 LANDING_URL = "https://landing-three-coral-17.vercel.app"

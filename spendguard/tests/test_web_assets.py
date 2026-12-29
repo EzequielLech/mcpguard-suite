@@ -41,4 +41,17 @@ def test_buy_links_are_configurable_not_dead():
     assert "SPENDGUARD_LINKS" in config
     assert 'pro: ""' in config and 'audit: ""' in config
     app = _read("app.js")
-    assert "No checkout URL is configured yet" in app
+    assert "Open confirmation issue" in app
+    assert "Refund policy" in app
+    assert "solscan" in app.lower()
+
+
+def test_seo_and_docs_present():
+    html = _read("index.html")
+    assert 'property="og:title"' in html
+    assert "docs/prevent-ai-agent-infinite-loop-spend.html" in html
+    assert "docs/usdt-spend-cap-for-web3-ai-agents.html" in html
+    for name in ("prevent-ai-agent-infinite-loop-spend.html", "usdt-spend-cap-for-web3-ai-agents.html", "docs.css"):
+        assert (ROOT / "docs" / name).is_file(), name
+    for name in ("favicon.svg", "robots.txt", "sitemap.xml"):
+        assert (ROOT / name).is_file(), name

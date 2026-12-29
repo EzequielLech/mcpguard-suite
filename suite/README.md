@@ -3,6 +3,16 @@
 One CLI for MCP config sync, OAuth/token hygiene, quota/context guards and agent
 profiles across **Claude Code, Cursor, Codex and OpenCode**.
 
+## SpendGuard (separate product in this repo)
+
+SpendGuard is a deterministic agent spend/loop guard with a free browser dashboard, an offline CLI/source pack ($49), and a done-for-you 48h audit ($150). It is **not** an MCP server; the suite's `mcpguard serve` is the MCP server.
+
+- Dashboard: https://web-seven-kappa-68.vercel.app/
+- Code: `spendguard/` (engine, CLI, 3 fixtures, 15 tests)
+- Loop guide: https://web-seven-kappa-68.vercel.app/docs/prevent-ai-agent-infinite-loop-spend.html
+- USDT cap guide: https://web-seven-kappa-68.vercel.app/docs/usdt-spend-cap-for-web3-ai-agents.html
+- Payment/manual flow: dashboard → Remediate → checkout (USDT Solana SPL, tx hash confirmation, refund policy)
+
 ```
 mcpguard sync       compile one AGENTS.md + MCP source into every editor config   (HarnessSync)
 mcpguard oauth      scan/fix MCP OAuth + token config, redacted output             (MCP OAuth Doctor)
@@ -101,8 +111,8 @@ python -m pytest packages/*/tests -q            # upstream tool suites
 ```
 
 All four upstream suites are stdlib-only and green (44 + 23 + 70 + 45 tests),
-plus the suite's license/CLI tests, including an Ed25519 known-answer vector
-generated with OpenSSL.
+plus the suite's license/CLI tests (42), including an Ed25519 known-answer vector
+generated with OpenSSL. Suite + upstream: **224/224**.
 
 ## Security
 
