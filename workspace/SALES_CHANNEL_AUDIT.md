@@ -159,11 +159,13 @@ total:      224/224 (suite+upstream) + 15/15 SpendGuard
 
 Antes de los fixes de path, los tests de MCP server fallaban con `No module named mcpguard`; ahora pasan. No se afirmó un total verde sin ejecutarlo.
 
-### 3.4 Despliegue
+### 3.4 Despliegue (ejecutado y verificado)
 
 - `spendguard/web` se despliega en Vercel Free (proyecto `web`, alias `web-seven-kappa-68.vercel.app`).
-- Después del deploy: verificar HTTP 200 de `/`, `/styles.css`, `/app.js`, `/config.js`, `/docs/...html`, `/robots.txt`, `/sitemap.xml`; y navegador desktop/móvil para hero, pricing, demo y checkout.
-- El deploy se hace con `npx --yes vercel@latest --prod --yes` desde `spendguard/web`; el CLI ya estaba autenticado como `ezequiellich44-6335`.
+- Deploy ejecutado con `npx --yes vercel@latest --prod --yes`; producción: `https://web-seven-kappa-68.vercel.app`.
+- Verificado con curl: **200** en `/`, `/styles.css`, `/app.js`, `/config.js`, `/docs/prevent-ai-agent-infinite-loop-spend.html`, `/docs/usdt-spend-cap-for-web3-ai-agents.html`, `/robots.txt`, `/sitemap.xml`, `/favicon.svg`.
+- Verificado en navegador real: hero + 3 tarjetas de pricing, demo del loop ($10.40 / high / 1), checkout Pro $49 con dirección/Solscan/refund/steps; móvil 390 px sin overflow; docs con 2 CTAs y enlace al `.md`.
+- El deploy es por CLI (no Git-connected); para auto-deploy en cada push: `vercel git connect` o la integración GitHub de Vercel.
 
 ---
 
