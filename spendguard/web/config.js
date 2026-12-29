@@ -4,12 +4,10 @@ window.SPENDGUARD_LINKS = {
   audit: "",
 };
 
-// Buyer-facing USDT payment details. ONLY a public wallet address belongs here.
-// Leave network/wallet empty until you confirm them: the UI then shows a clear
-// "not configured" state instead of a fake address.
+// Buyer-facing USDT payment details. Public receive address only.
 window.SPENDGUARD_PAYMENT = {
-  network: "",        // e.g. "TRC20 (Tron)", "Base", "Ethereum", "Arbitrum"
-  wallet: "",         // public USDT address (never a private key/seed)
+  network: "Solana (SPL)",
+  wallet: "JBvGmYoophhPosKRcN4V7DyXgwtdoNJE1oEbbWvxBTCu",
   pro: { usd: 49, label: "SpendGuard Pro Self-Host" },
   audit: { usd: 150, label: "MCP Audit & Fix 48h" },
   issueUrl: "https://github.com/EzequielLech/mcpguard-suite/issues/new",

@@ -197,6 +197,22 @@ mcpguard doctor                               # 4/4 ok (en un proyecto con AGENT
   completa config.js y se hace deploy; para facturas con `paygate.py`, exportar
   las mismas vars `SPENDGUARD_NETWORK`/`SPENDGUARD_WALLET`.
 
+## Cobro USDT activado — Solana SPL — 2026-12-28 (parte 7)
+
+- `spendguard/web/config.js`: `SPENDGUARD_PAYMENT.network = "Solana (SPL)"`,
+  `wallet = JBvGmYoophhPosKRcN4V7DyXgwtdoNJE1oEbbWvxBTCu` (dirección pública, 44 chars base58),
+  pro $49 / audit $150, issueUrl al issue de confirmación.
+- `billing/paygate.py`: defaults `SPENDGUARD_NETWORK=solana` y la misma wallet; verificado
+  con stub: sin `--network/--wallet` envía `network=solana` y `merchant_wallet=<dirección>`.
+  Sin claves privadas.
+- Deploy Vercel (misma URL): 200 en /, /config.js, /app.js. Navegador: Pro $49 y
+  Auditoría $150 muestran red "Solana (SPL)", la dirección, botón Copy y aviso de
+  verificar red/dirección.
+- Flujo: comprador envía USDT SPL → abre issue de confirmación con tx hash → verificación
+  on-chain → licencia Ed25519 o slot de auditoría. E2E de cobro sigue simulado (8/8);
+  no se realizó pago on-chain real.
+- Commit/push: ver git log.
+
 ## Siguiente paso manual prioritario
 1. Crear checkout en Polar.sh (tarjeta) y/o una factura PayGate USDT; pegar la URL en
    `landing/app.js` → `MCPGUARD_LINKS.pro`.

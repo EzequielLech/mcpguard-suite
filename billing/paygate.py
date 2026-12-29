@@ -96,9 +96,10 @@ def main(argv: list[str] | None = None) -> int:
 
     p_create = sub.add_parser("create", help="create a hosted checkout invoice")
     # Defaults mirror spendguard/web/config.js (window.SPENDGUARD_PAYMENT).
-    # Keep both in sync; no private keys or seeds belong in this file.
-    default_network = os.environ.get("SPENDGUARD_NETWORK", "").strip()
-    default_wallet = os.environ.get("SPENDGUARD_WALLET", "").strip()
+    # Solana (SPL) + public receive address; override with env if needed.
+    # No private keys or seeds belong in this file.
+    default_network = os.environ.get("SPENDGUARD_NETWORK", "solana").strip()
+    default_wallet = os.environ.get("SPENDGUARD_WALLET", "JBvGmYoophhPosKRcN4V7DyXgwtdoNJE1oEbbWvxBTCu").strip()
     p_create.add_argument("--title", required=True)
     p_create.add_argument("--amount-usd", type=float, required=True)
     p_create.add_argument("--network", default=default_network, help="e.g. tron(trc20), eth, base, solana (or set SPENDGUARD_NETWORK)")
