@@ -243,6 +243,31 @@ mcpguard doctor                               # 4/4 ok (en un proyecto con AGENT
   MCP; Glama/Smithery/mcp.so server listings son para el suite. mcp.so $69/$99;
   Smithery sin self-publish (shutdown 2026-10-31); awesome-ai-agent-tools mejor fit;
   awesome-ai-agents alta barra.
-- No hecho: ninguna list/PR (requiere cuenta del usuario, una envío a la vez), pago
-  on-chain real, subida a PyPI, analytics. Próximo manual: entregar el Pro real
-  (archive/licencia) o repositionar los $49, template de alcance de audit, y medir.
+- En la corrida anterior no se abrieron list/PR; hoy se abrió PR #1 en
+  Anil-matcha/awesome-ai-agent-tools (ver abajo).
+
+## 2026-12-29 — corrida: Dockerfile Glama, bundle $49 y PR #1
+- Dockerfile/.dockerignore en raíz del repo. Docker/podman/buildah/nerdctl NO
+  disponibles, por eso build/run no se pudo ejecutar. Verificado en su lugar:
+  `pip install --target` de `suite/` en entorno limpio (consolas
+  `mcpguard` y `mcpguard-mcp`), `compileall` OK y MCP initialize/tools/list
+  devolviendo 5 tools. Dockerfile: python:3.11-slim, usuario no-root, solo
+  `suite/`, ENTRYPOINT `mcpguard-mcp`; CMD omitido a propósito (`mcp_server.main`
+  no usa args y habla stdio). `.dockerignore` excluye billing/keys/, .git,
+  archive/, workspace/ y __pycache__.
+- Bundle $49: tarjeta Pro renombrada a "SpendGuard + mcpguard Pro bundle";
+  incluye licencia offline Ed25519 para mcpguard-suite Pro (`reports` +
+  `team_policy` CI gate) y SpendGuard Self-Host Bundle (`engine.py` + dashboard
+  + 3 fixtures + 3 templates de safe policy generados por el engine). Se crearon
+  `spendguard/pro/README.md` y `spendguard/pro/templates/*.json`.
+- Commit `eac8fb0` (amended de 707946b) y push a main. Tests: 15/15.
+- Deploy Vercel Free: `https://web-seven-kappa-68.vercel.app` 200 en `/`, docs,
+  robots/sitemap; live verificado con la nueva tarjeta; wallet/network/issue
+  prefill intactos (JBvGmYoophhPosKRcN4V7DyXgwtdoNJE1oEbbWvxBTCu, Solana SPL,
+  "Scope / notes").
+- PR #1 abierto en Anil-matcha/awesome-ai-agent-tools:
+  https://github.com/Anil-matcha/awesome-ai-agent-tools/pull/1
+  (fork EzequielLech/awesome-ai-agent-tools, branch add-spendguard, 1 archivo,
+  +12/-2, validator 0 errors/0 warnings, disclosure de self-submission presente).
+  Estado: OPEN, pendiente de revisión/merge por el maintainer del repo.
+- No hecho: build/run de Docker (no hay runtime), pago on-chain real, merge del PR.
